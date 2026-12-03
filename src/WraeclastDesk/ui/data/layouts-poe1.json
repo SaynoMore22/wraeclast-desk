@@ -1,0 +1,201 @@
+{
+  "game": "poe1",
+  "zones": [
+    {
+      "name": "The Mud Flats",
+      "aliases": ["The Mud Flats", "Mud Flats", "Грязевые низины"],
+      "act": "1",
+      "tip": "3 Rhoa nests are connected by small water streams; exit wall is always NE/N",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.20, 0.78],
+          "markers": [
+            { "x": 0.46, "y": 0.52, "kind": "waypoint", "label": "3 Glyphs", "tag": "Quest" },
+            { "x": 0.78, "y": 0.22, "kind": "exit", "label": "Submerged", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Submerged Passage",
+      "aliases": ["The Submerged Passage", "Submerged Passage", "Затопленный проход"],
+      "act": "1",
+      "tip": "Drop a portal at the bridge; Flooded Depths (+1 Passive) is always down-branch",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.78],
+          "markers": [
+            { "x": 0.28, "y": 0.30, "kind": "passive", "label": "Flooded Depths", "tag": "+1 Passive" },
+            { "x": 0.78, "y": 0.24, "kind": "exit", "label": "The Ledge", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Lower Prison",
+      "aliases": ["The Lower Prison", "Lower Prison", "Нижняя тюрьма"],
+      "act": "1",
+      "tip": "Go generally NE/NW; Trial #1 spawns off a side corridor before Upper Prison",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.34, "y": 0.34, "kind": "trial", "label": "Lab Trial 1/6", "tag": "Trial" },
+            { "x": 0.78, "y": 0.22, "kind": "exit", "label": "Upper Prison", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Ship Graveyard",
+      "aliases": ["The Ship Graveyard", "Ship Graveyard", "Кладбище кораблей"],
+      "act": "1",
+      "tip": "Fairgraves is near the WP; Cave (+1 Passive) & Cavern of Wrath sit along opposite edges",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.78],
+          "markers": [
+            { "x": 0.44, "y": 0.46, "kind": "passive", "label": "+1 Passive", "tag": "Quest" },
+            { "x": 0.78, "y": 0.24, "kind": "exit", "label": "Cavern of Wrath", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Chamber of Sins Level 2",
+      "aliases": ["The Chamber of Sins Level 2", "Chamber of Sins Level 2", "Обитель грехов, уровень 2"],
+      "act": "2",
+      "tip": "Trial is on the left/top wing; Fidelitas boss in the opposite long hallway",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.24, 0.78],
+          "markers": [
+            { "x": 0.28, "y": 0.26, "kind": "trial", "label": "Lab Trial", "tag": "Trial" },
+            { "x": 0.78, "y": 0.28, "kind": "exit", "label": "Fidelitas", "tag": "Boss" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Western Forest",
+      "aliases": ["The Western Forest", "Western Forest", "Западный лес"],
+      "act": "2",
+      "tip": "Follow main road SW to the end (+1 Passive); torches mark Alira's side, opposite is Weaver",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.78, 0.22],
+          "markers": [
+            { "x": 0.22, "y": 0.78, "kind": "passive", "label": "+1 Passive", "tag": "Quest" },
+            { "x": 0.34, "y": 0.36, "kind": "bonus", "label": "Alira", "tag": "Bandit" },
+            { "x": 0.70, "y": 0.68, "kind": "exit", "label": "Weaver", "tag": "Boss" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Sewers",
+      "aliases": ["The Sewers", "Канализация"],
+      "act": "3",
+      "tip": "1 Platinum Bust BEFORE the waypoint, 2 Busts AFTER (+1 Passive)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.42, "y": 0.56, "kind": "passive", "label": "Bust 1 + WP", "tag": "Quest" },
+            { "x": 0.66, "y": 0.36, "kind": "passive", "label": "Busts 2 & 3", "tag": "+1 Passive" },
+            { "x": 0.80, "y": 0.20, "kind": "exit", "label": "Marketplace", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Imperial Gardens",
+      "aliases": ["The Imperial Gardens", "Imperial Gardens", "Имперские сады"],
+      "act": "3",
+      "tip": "Follow tiled road past WP: top-left for Trial #6, top-right for Sceptre of God",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.26, "y": 0.24, "kind": "trial", "label": "Lab Trial 6/6", "tag": "Trial" },
+            { "x": 0.80, "y": 0.22, "kind": "exit", "label": "Sceptre of God", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Mines Level 2",
+      "aliases": ["The Mines Level 2", "Mines Level 2", "Шахты, уровень 2"],
+      "act": "4",
+      "tip": "Follow minecart rails — Deshret's Spirit (+1 Passive) sits in a side pocket",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.44, "y": 0.36, "kind": "passive", "label": "+1 Passive", "tag": "Quest" },
+            { "x": 0.80, "y": 0.22, "kind": "exit", "label": "Crystal Veins", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Control Blocks",
+      "aliases": ["The Control Blocks", "Control Blocks", "Контрольный блок"],
+      "act": "5",
+      "tip": "Hug left/top wall for Miasmeter (+1 Passive); exit is far top-right",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.34, "y": 0.38, "kind": "passive", "label": "+1 Passive", "tag": "Quest" },
+            { "x": 0.80, "y": 0.22, "kind": "exit", "label": "Oriath Square", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Bath House",
+      "aliases": ["The Bath House", "Bath House", "Бани"],
+      "act": "8",
+      "tip": "Hug left wall for High Gardens (Yugul +1 Passive); top-left for Trial #10",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.26, "y": 0.28, "kind": "trial", "label": "Trial #10", "tag": "Trial" },
+            { "x": 0.48, "y": 0.22, "kind": "passive", "label": "High Gardens", "tag": "+1 Passive" },
+            { "x": 0.80, "y": 0.24, "kind": "exit", "label": "Lunaris", "tag": "Exit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Quarry",
+      "aliases": ["The Quarry", "Quarry", "Каменоломня"],
+      "act": "9",
+      "tip": "WP is dead center; circle the inner ring to find Shrine of the Winds (+1 Passive) & Refinery",
+      "variants": [
+        {
+          "label": "Center Ring",
+          "entrance": [0.22, 0.80],
+          "markers": [
+            { "x": 0.50, "y": 0.50, "kind": "waypoint", "label": "Center WP", "tag": "WP" },
+            { "x": 0.30, "y": 0.24, "kind": "passive", "label": "+1 Passive", "tag": "Boss" },
+            { "x": 0.78, "y": 0.26, "kind": "exit", "label": "Refinery", "tag": "Exit" }
+          ]
+        }
+      ]
+    }
+  ]
+}

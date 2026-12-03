@@ -1,0 +1,638 @@
+{
+  "game": "poe1",
+  "totals": { "passives": 24, "trials": 12 },
+  "acts": [
+    {
+      "id": "1",
+      "name": "Act 1",
+      "summary": "+2 Passives · Quicksilver Flask · 1 Trial",
+      "steps": [
+        {
+          "id": "p1-a1-strand",
+          "kind": "story",
+          "tag": "Story",
+          "title": "The Twilight Strand → Lioneye's Watch",
+          "zone": "The Twilight Strand",
+          "zones": ["The Twilight Strand", "Сумрачное взморье", "Lioneye's Watch", "Застава Львиного глаза"],
+          "npc": "Tarkleigh",
+          "reward": "Starter Gem",
+          "action": "Defeat Hillock, enter town, talk to Tarkleigh for your skill gem, and check Nessa/Tarkleigh for linked sockets."
+        },
+        {
+          "id": "p1-a1-tidal",
+          "kind": "bonus",
+          "tag": "Quest",
+          "title": "Mercy Mission — Quicksilver Flask",
+          "zone": "The Tidal Island",
+          "zones": ["The Coast", "Побережье", "The Tidal Island", "Приливный остров"],
+          "npc": "Nessa",
+          "reward": "Quicksilver Flask",
+          "action": "Grab The Coast waypoint, enter The Tidal Island, defeat Hailrake for the Medicine Chest, and turn in to Nessa for a Quicksilver Flask."
+        },
+        {
+          "id": "p1-a1-flats",
+          "kind": "story",
+          "tag": "Story",
+          "title": "The Mud Flats — 3 Rhoa Glyphs",
+          "zone": "The Mud Flats",
+          "zones": ["The Mud Flats", "Грязевые низины"],
+          "reward": "Path Forward",
+          "action": "Collect 3 glyphs from Rhoa nests along the streams and place them into the Strange Glyph Wall to open The Submerged Passage."
+        },
+        {
+          "id": "p1-a1-dweller",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Dweller of the Deep",
+          "zone": "The Flooded Depths",
+          "zones": ["The Submerged Passage", "Затопленный проход", "The Flooded Depths", "Затопленные глубины"],
+          "npc": "Tarkleigh",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Dweller of the Deep"],
+          "action": "Drop a portal by the bridge in Submerged Passage, enter Flooded Depths, kill the crab boss, and talk to Tarkleigh."
+        },
+        {
+          "id": "p1-a1-prison",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "Trial #1 + Brutus",
+          "zone": "Lower / Upper Prison",
+          "zones": ["The Ledge", "Склон", "The Climb", "Подъём", "The Lower Prison", "Нижняя тюрьма", "The Upper Prison", "Верхняя тюрьма"],
+          "npc": "Tarkleigh",
+          "reward": "Lab Trial 1/6",
+          "trial": true,
+          "action": "Complete Ascendancy Trial #1 in The Lower Prison. Ascend to Upper Prison, defeat Brutus, and grab movement skills from Nessa."
+        },
+        {
+          "id": "p1-a1-mariner",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "The Marooned Mariner",
+          "zone": "The Ship Graveyard",
+          "zones": ["The Ship Graveyard", "Кладбище кораблей", "The Ship Graveyard Cave", "Пещера на кладбище кораблей"],
+          "npc": "Bestel",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Marooned Mariner"],
+          "action": "Retrieve the Allflame from Ship Graveyard Cave, defeat Fairgraves outside, and talk to Bestel in town for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a1-merveil",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Cavern of Wrath → Merveil (Act 1 Boss)",
+          "zone": "The Cavern of Anger",
+          "zones": ["The Cavern of Wrath", "Пещера гнева", "The Cavern of Anger", "Пещера злобы"],
+          "reward": "Act 2",
+          "action": "Equip a Sapphire Ring if available, defeat Merveil (2 phases), and proceed through the exit to Act 2."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Act 2",
+      "summary": "+3 Passives · 2 Lab Trials · Bandits",
+      "steps": [
+        {
+          "id": "p1-a2-crypt",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "Trial #2 — The Crypt",
+          "zone": "The Crypt Level 1",
+          "zones": ["The Crossroads", "Перекрёсток", "The Fellshrine Ruins", "Руины Феллшрайна", "The Crypt Level 1", "Склеп, уровень 1"],
+          "reward": "Lab Trial 2/6",
+          "trial": true,
+          "action": "Follow the road from The Crossroads into Fellshrine Ruins, enter The Crypt Level 1, and complete Trial #2."
+        },
+        {
+          "id": "p1-a2-sacred",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Through Sacred Ground — Golden Hand",
+          "zone": "The Crypt Level 2",
+          "zones": ["The Crypt Level 2", "Склеп, уровень 2", "The Crypt", "Склеп"],
+          "npc": "Yeena",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Through Sacred Ground"],
+          "action": "Enter Crypt Level 2, loot the Golden Hand from the altar, and return it to Yeena in Forest Encampment for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a2-sins",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "Chamber of Sins — Trial #3 + Fidelitas",
+          "zone": "The Chamber of Sins",
+          "zones": ["The Chamber of Sins Level 1", "Обитель грехов, уровень 1", "The Chamber of Sins Level 2", "Обитель грехов, уровень 2"],
+          "npc": "Helena",
+          "reward": "Lab Trial 3/6",
+          "trial": true,
+          "action": "In Level 2 complete Trial #3, defeat Fidelitas for the Baleful Gem, and rescue Helena."
+        },
+        {
+          "id": "p1-a2-wayforward",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "The Way Forward",
+          "zone": "The Western Forest",
+          "zones": ["The Western Forest", "Западный лес"],
+          "npc": "Bestel (Act 1)",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Way Forward"],
+          "action": "Follow the road to the end of Western Forest, kill the Blackguards for the Thaumetic Emblem, open the seal, and talk to Bestel in Act 1."
+        },
+        {
+          "id": "p1-a2-bandits",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Deal with the Bandits",
+          "zone": "Wetlands / Western Forest / Broken Bridge",
+          "zones": ["The Wetlands", "Топи", "The Broken Bridge", "Разрушенный мост", "The Weaver's Chambers", "Логово ткачихи"],
+          "npc": "Eramir",
+          "reward": "+1 Passive / Buff",
+          "passives": 1,
+          "quests": ["Deal with the Bandits"],
+          "action": "Kill all 3 bandits (Alira, Kraityn, Oak) for +1 Passive from Eramir, or help one bandit for their permanent bonus. Also grab Maligaro's Spike in Weaver's Chambers."
+        },
+        {
+          "id": "p1-a2-vaal",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Vaal Ruins → Vaal Oversoul (Act 2 Boss)",
+          "zone": "The Ancient Pyramid",
+          "zones": ["The Vaal Ruins", "Руины ваал", "The Northern Forest", "Северный лес", "The Caverns", "Пещеры", "The Ancient Pyramid", "Древняя пирамида"],
+          "reward": "Act 3",
+          "action": "Open the tree roots in Wetlands, climb The Ancient Pyramid, defeat Vaal Oversoul, and enter The City of Sarn (Act 3)."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Act 3",
+      "summary": "+2 Passives · 3 Lab Trials · 1st Labyrinth",
+      "steps": [
+        {
+          "id": "p1-a3-crema",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Crematorium — Trial #4 + Tolman's Bracelet",
+          "zone": "The Crematorium",
+          "zones": ["The City of Sarn", "Город Сарн", "The Sarn Encampment", "Лагерь Сарна", "The Slums", "Трущобы", "The Crematorium", "Крематорий"],
+          "npc": "Clarissa",
+          "reward": "Lab Trial 4/6",
+          "trial": true,
+          "action": "Rescue Clarissa in City of Sarn. In The Crematorium complete Trial #4, fight Piety, loot Tolman's Bracelet, and turn in for Sewer Keys."
+        },
+        {
+          "id": "p1-a3-victario",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Victario's Secrets (3 Platinum Busts)",
+          "zone": "The Sewers",
+          "zones": ["The Sewers", "Канализация"],
+          "npc": "Hargan",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Victario's Secrets"],
+          "action": "Find all 3 stashes with Platinum Busts in The Sewers (1 before waypoint, 2 after) and hand them to Hargan for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a3-catacombs",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Catacombs — Trial #5",
+          "zone": "The Catacombs",
+          "zones": ["The Marketplace", "Рынок", "The Catacombs", "Катакомбы"],
+          "reward": "Lab Trial 5/6",
+          "trial": true,
+          "action": "From The Marketplace enter The Catacombs and complete Ascendancy Trial #5."
+        },
+        {
+          "id": "p1-a3-piety",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Piety's Pets (Lunaris Temple)",
+          "zone": "The Lunaris Temple Level 2",
+          "zones": ["The Battlefront", "Линия фронта", "The Docks", "Доки", "The Solaris Temple Level 1", "Храм Солярис, уровень 1", "The Solaris Temple Level 2", "Храм Солярис, уровень 2", "The Ebony Barracks", "Чёрные казармы", "The Lunaris Temple Level 1", "Храм Лунарис, уровень 1", "The Lunaris Temple Level 2", "Храм Лунарис, уровень 2"],
+          "npc": "Grigor",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Piety's Pets"],
+          "action": "Get Ribbon Spool (Battlefront) & Thaumetic Sulphite (Docks) for Dialla in Solaris, then defeat Piety in Lunaris Level 2 and talk to Grigor."
+        },
+        {
+          "id": "p1-a3-gardens",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Imperial Gardens — Trial #6 → 1st Lab",
+          "zone": "The Imperial Gardens",
+          "zones": ["The Imperial Gardens", "Имперские сады"],
+          "reward": "Lab Trial 6/6",
+          "trial": true,
+          "action": "Complete Trial #6 in The Imperial Gardens (top-left). You can now run the Normal Labyrinth in Sarn for your first 2 Ascendancy points!"
+        },
+        {
+          "id": "p1-a3-dominus",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Sceptre of God → Dominus (Act 3 Boss)",
+          "zone": "The Upper Sceptre of God",
+          "zones": ["The Sceptre of God", "Перст Господень", "The Upper Sceptre of God", "Вершина Перста Господня"],
+          "reward": "Act 4",
+          "action": "Climb the Sceptre of God, defeat Dominus, and pass through The Aqueduct into Highgate (Act 4)."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Act 4",
+      "summary": "+1 Passive · Trigger Gems · Malachai",
+      "steps": [
+        {
+          "id": "p1-a4-lake",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "The Dried Lake — Defeat Voll",
+          "zone": "The Dried Lake",
+          "zones": ["The Aqueduct", "Акведук", "Highgate", "Высокие врата", "The Dried Lake", "Высохшее озеро"],
+          "npc": "Oyun",
+          "reward": "Deshret's Banner",
+          "action": "Defeat Voll in The Dried Lake, take Deshret's Banner, and open The Mines in Highgate."
+        },
+        {
+          "id": "p1-a4-spirit",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "An Indomitable Spirit (Deshret's Spirit)",
+          "zone": "The Mines Level 2",
+          "zones": ["The Mines Level 1", "Шахты, уровень 1", "The Mines Level 2", "Шахты, уровень 2"],
+          "npc": "Tasuni",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["An Indomitable Spirit"],
+          "action": "Release Deshret's Spirit in The Mines Level 2, then talk to Tasuni in Highgate for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a4-malachai",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Kaom & Daresso → The Beast → Malachai",
+          "zone": "The Harvest",
+          "zones": ["The Crystal Veins", "Кристальные жилы", "Kaom's Stronghold", "Крепость Каома", "The Grand Arena", "Великая арена", "The Belly of the Beast Level 1", "Брюхо Зверя, уровень 1", "The Belly of the Beast Level 2", "Брюхо Зверя, уровень 2", "The Harvest", "Жатва"],
+          "reward": "Act 5",
+          "action": "Collect Eye of Fury & Eye of Desire, kill Piety in Belly of the Beast, defeat the 3 guardians and Malachai in The Harvest, then exit via The Ascent."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Act 5",
+      "summary": "+2 Passives · Kitava (-30% Resists!)",
+      "steps": [
+        {
+          "id": "p1-a5-science",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "In Service to Science (Miasmeter)",
+          "zone": "The Control Blocks",
+          "zones": ["The Slave Pens", "Загоны для рабов", "Overseer's Tower", "Башня надзирателя", "The Control Blocks", "Контрольный блок"],
+          "npc": "Vilenta",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["In Service to Science"],
+          "action": "Loot the Miasmeter in The Control Blocks, kill Overseer Krow/Justicar Casticus, and talk to Vilenta for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a5-innocence",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Chamber of Innocence → High Templar Avarius",
+          "zone": "The Chamber of Innocence",
+          "zones": ["Oriath Square", "Площадь Ориата", "The Templar Courts", "Суды храмовников", "The Chamber of Innocence", "Палата Невинности"],
+          "reward": "Story",
+          "action": "Defeat High Templar Avarius / Innocence (hide behind statues during bullet hell) and exit to The Torched Courts."
+        },
+        {
+          "id": "p1-a5-reliquary",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Kitava's Torments (3 Relics)",
+          "zone": "The Reliquary",
+          "zones": ["The Ruined Square", "Разрушенная площадь", "The Ossuary", "Оссуарий", "The Reliquary", "Реликварий"],
+          "npc": "Lani",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Kitava's Torments"],
+          "action": "Grab Sign of Purity in The Ossuary, then enter The Reliquary, collect all 3 relics, and turn in to Lani for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a5-kitava",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "The Cathedral Rooftop → Kitava (Part 1 Finale)",
+          "zone": "The Cathedral Rooftop",
+          "zones": ["The Cathedral Rooftop", "Крыша собора"],
+          "npc": "Lilly Roth",
+          "reward": "Act 6 (-30% Res)",
+          "action": "Defeat Kitava on Cathedral Rooftop and sail to Act 6 with Lilly Roth. Warning: permanent -30% all resistances starts now!"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Act 6",
+      "summary": "+3 Passives · Lilly Gem Shop · 1 Trial",
+      "steps": [
+        {
+          "id": "p1-a6-lily",
+          "kind": "bonus",
+          "tag": "Quest",
+          "title": "Fallen from Grace — All Gems Shop",
+          "zone": "The Twilight Strand",
+          "zones": ["The Twilight Strand", "Сумрачное взморье"],
+          "npc": "Lilly Roth",
+          "reward": "All Gems Shop",
+          "action": "Clear every monster in Act 6 Twilight Strand to unlock Lilly Roth's full gem vendor (and invite her to your Hideout)."
+        },
+        {
+          "id": "p1-a6-tukohama",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Father of War — Tukohama",
+          "zone": "The Karui Fortress",
+          "zones": ["The Coast", "Побережье", "The Mud Flats", "Грязевые низины", "The Karui Fortress", "Крепость каруи"],
+          "npc": "Tarkleigh",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Father of War"],
+          "action": "Kill Dishonoured Queen in Mud Flats, enter Karui Fortress, defeat Tukohama (+1 Passive from Tarkleigh + Pantheon)."
+        },
+        {
+          "id": "p1-a6-abberath",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Cloven One — Abberath",
+          "zone": "The Prisoner's Gate",
+          "zones": ["The Ridge", "Хребет", "The Lower Prison", "Нижняя тюрьма", "Shavronne's Tower", "Башня Шавронн", "Prisoner's Gate", "Врата заключённых"],
+          "npc": "Bestel",
+          "reward": "+1 Passive + Trial #7",
+          "passives": 1,
+          "trial": true,
+          "quests": ["The Cloven One"],
+          "action": "Complete Trial #7 in Lower Prison, beat Shavronne, then enter Valley of the Fire Drinker in Prisoner's Gate to defeat Abberath."
+        },
+        {
+          "id": "p1-a6-ryslatha",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Puppet Mistress — Ryslatha",
+          "zone": "The Wetlands",
+          "zones": ["The Western Forest", "Западный лес", "The Riverways", "Пойма реки", "The Wetlands", "Топи"],
+          "npc": "Tarkleigh",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Puppet Mistress"],
+          "action": "From The Riverways enter The Wetlands, kill Ryslatha in The Spawning Ground, and talk to Tarkleigh for +1 Passive."
+        },
+        {
+          "id": "p1-a6-brineking",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "The Beacon → Brine King (Act 6 Boss)",
+          "zone": "The Brine King's Reef",
+          "zones": ["The Southern Forest", "Южный лес", "The Cavern of Anger", "Пещера злобы", "The Beacon", "Маяк", "The Brine King's Reef", "Риф Морского царя"],
+          "npc": "Weylam Roth",
+          "reward": "Act 7",
+          "action": "Light The Beacon, sail to Brine King's Reef, defeat The Brine King, and sail to Act 7."
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Act 7",
+      "summary": "+3 Passives · 2 Trials · 2nd Labyrinth",
+      "steps": [
+        {
+          "id": "p1-a7-crypt",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Crypt — Trial #8 + Maligaro's Map",
+          "zone": "The Crypt",
+          "zones": ["The Bridge Encampment", "Лагерь у моста", "The Broken Bridge", "Разрушенный мост", "The Crossroads", "Перекрёсток", "The Fellshrine Ruins", "Руины Феллшрайна", "The Crypt", "Склеп"],
+          "reward": "Lab Trial 8/12",
+          "trial": true,
+          "action": "Grab Silver Locket in Broken Bridge (optional), then enter The Crypt for Trial #8 and Maligaro's Map."
+        },
+        {
+          "id": "p1-a7-sins",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "Chamber of Sins 2 — Trial #9 → 2nd Lab",
+          "zone": "The Chamber of Sins Level 2",
+          "zones": ["The Chamber of Sins Level 1", "Обитель грехов, уровень 1", "The Chamber of Sins Level 2", "Обитель грехов, уровень 2", "Maligaro's Sanctum", "Святилище Малигаро"],
+          "reward": "Lab Trial 9/12",
+          "trial": true,
+          "action": "Open Maligaro's Map in Level 1 to get Black Venom, give to Silk for Obsidian Key, complete Trial #9 in Level 2 (unlocks Cruel Lab!)."
+        },
+        {
+          "id": "p1-a7-ralakesh",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Master of a Million Faces — Ralakesh",
+          "zone": "The Ashen Fields",
+          "zones": ["The Den", "Берлога", "The Ashen Fields", "Пепельные поля"],
+          "npc": "Eramir",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Master of a Million Faces"],
+          "action": "Defeat Greust / Ralakesh in The Fortress Encampment (Ashen Fields) and talk to Eramir for +1 Passive."
+        },
+        {
+          "id": "p1-a7-gruthkul",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Queen of Despair — Gruthkul",
+          "zone": "The Dread Thicket",
+          "zones": ["The Northern Forest", "Северный лес", "The Dread Thicket", "Чаща страха"],
+          "npc": "Eramir",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Queen of Despair"],
+          "action": "Collect 7 Fireflies and defeat Gruthkul in The Dread Thicket for +1 Passive Skill Point from Eramir."
+        },
+        {
+          "id": "p1-a7-kishara",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Kishara's Star → Temple of Decay (Arakaali)",
+          "zone": "The Causeway / Temple of Decay",
+          "zones": ["The Causeway", "Дамба", "The Vaal City", "Город ваал", "The Temple of Decay Level 1", "Храм упадка, уровень 1", "The Temple of Decay Level 2", "Храм упадка, уровень 2"],
+          "npc": "Weylam Roth",
+          "reward": "+1 Passive + Act 8",
+          "passives": 1,
+          "quests": ["Kishara's Star"],
+          "action": "Loot Kishara's Star near the end of The Causeway (+1 Passive from Weylam). Open Temple of Decay, defeat Arakaali, and enter Act 8."
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Act 8",
+      "summary": "+3 Passives · 1 Trial · Solaris & Lunaris",
+      "steps": [
+        {
+          "id": "p1-a8-love",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Love is Dead (Ankh of Eternity)",
+          "zone": "The Quay",
+          "zones": ["The Sarn Ramparts", "Стены Сарна", "The Sarn Encampment", "Лагерь Сарна", "The Toxic Conduits", "Токсичные каналы", "Doedre's Cesspool", "Сточная яма Доэдре", "The Quay", "Набережная"],
+          "npc": "Clarissa",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Love is Dead"],
+          "action": "Kill Doedre in Cesspool. In The Quay loot Ankh of Eternity, enter Resurrection Site, help Clarissa defeat Tolman, and talk to her in town."
+        },
+        {
+          "id": "p1-a8-gemling",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Gemling Legion",
+          "zone": "The Grain Gate",
+          "zones": ["The Grain Gate", "Зерновые ворота"],
+          "npc": "Maramoa",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["The Gemling Legion"],
+          "action": "Defeat the Gemling Legionnaires in The Grain Gate and talk to Maramoa for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a8-yugul",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Reflection of Terror — Yugul + Trial #10",
+          "zone": "The Bath House / High Gardens",
+          "zones": ["The Imperial Fields", "Имперские поля", "The Solaris Temple Level 1", "Храм Солярис, уровень 1", "The Solaris Temple Level 2", "Храм Солярис, уровень 2", "The Grand Promenade", "Великий променад", "The Bath House", "Бани", "The High Gardens", "Висячие сады"],
+          "npc": "Hargan",
+          "reward": "+1 Passive + Trial #10",
+          "passives": 1,
+          "trial": true,
+          "quests": ["Reflection of Terror"],
+          "action": "Get Sun Orb (Solaris 2). Complete Trial #10 in The Bath House, enter High Gardens, kill Yugul, and talk to Hargan for +1 Passive."
+        },
+        {
+          "id": "p1-a8-bridge",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Lunaris Temple → Solaris & Lunaris (Act 8 Boss)",
+          "zone": "The Harbour Bridge",
+          "zones": ["The Lunaris Concourse", "Площадь Лунарис", "The Lunaris Temple Level 1", "Храм Лунарис, уровень 1", "The Lunaris Temple Level 2", "Храм Лунарис, уровень 2", "The Harbour Bridge", "Портовый мост"],
+          "reward": "Act 9",
+          "action": "Loot Moon Orb in Lunaris 2, cross The Harbour Bridge, defeat Solaris & Lunaris, and enter Blood Aqueduct (Act 9)."
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Act 9",
+      "summary": "+2 Passives · 1 Trial · Blood Aqueduct",
+      "steps": [
+        {
+          "id": "p1-a9-shakari",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Queen of the Sands — Shakari",
+          "zone": "The Oasis",
+          "zones": ["The Blood Aqueduct", "Кровавый акведук", "Highgate", "Высокие врата", "The Vastiri Desert", "Пустыня Вастири", "The Oasis", "Оазис"],
+          "npc": "Irasha",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Queen of the Sands"],
+          "action": "Loot Storm Blade in Vastiri Desert, get Bottled Storm from Sin, open The Oasis, defeat Shakari, and talk to Irasha."
+        },
+        {
+          "id": "p1-a9-garukhan",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Ruler of Highgate — Garukhan + Trial #11",
+          "zone": "The Tunnel / The Quarry",
+          "zones": ["The Foothills", "Предгорье", "The Boiling Lake", "Кипящее озеро", "The Tunnel", "Туннель", "The Quarry", "Каменоломня", "The Refinery", "Обогатительный цех"],
+          "npc": "Irasha",
+          "reward": "+1 Passive + Trial #11",
+          "passives": 1,
+          "trial": true,
+          "quests": ["The Ruler of Highgate"],
+          "action": "Complete Trial #11 in The Tunnel. In The Quarry defeat Garukhan in Shrine of the Winds for Sekhema Feather (+1 Passive from Irasha), grab Trarthan Powder in Refinery."
+        },
+        {
+          "id": "p1-a9-trinity",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "The Belly of the Beast → Depraved Trinity",
+          "zone": "The Rotting Core",
+          "zones": ["The Belly of the Beast", "Брюхо Зверя", "The Rotting Core", "Гниющее ядро"],
+          "npc": "Lilly Roth",
+          "reward": "Act 10",
+          "action": "Defeat Shavronne, Maligaro, Doedre, and The Depraved Trinity in The Rotting Core, then sail to Act 10."
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Act 10",
+      "summary": "+3 Passives · 3rd Lab BEFORE Kitava · Maps",
+      "steps": [
+        {
+          "id": "p1-a10-bannon",
+          "kind": "story",
+          "tag": "Story",
+          "title": "Cathedral Rooftop → Rescue Bannon",
+          "zone": "The Cathedral Rooftop",
+          "zones": ["Oriath Docks", "Пристань Ориата", "The Cathedral Rooftop", "Крыша собора", "The Ravaged Square", "Разорённая площадь"],
+          "npc": "Bannon",
+          "reward": "Story",
+          "action": "Clear Plaguewing on Cathedral Rooftop to rescue Bannon, then grab the waypoint in The Ravaged Square."
+        },
+        {
+          "id": "p1-a10-vilenta",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Vilenta's Vengeance",
+          "zone": "The Control Blocks",
+          "zones": ["The Control Blocks", "Контрольный блок"],
+          "npc": "Lani",
+          "reward": "+1 Passive",
+          "passives": 1,
+          "quests": ["Vilenta's Vengeance"],
+          "action": "Enter The Control Blocks from Ravaged Square, defeat Vilenta, and talk to Lani for +1 Passive Skill Point."
+        },
+        {
+          "id": "p1-a10-ossuary",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Ossuary — Trial #12 → 3rd Lab BEFORE Kitava!",
+          "zone": "The Ossuary",
+          "zones": ["The Ossuary", "Оссуарий", "The Torched Courts", "Сожжённые суды", "The Desecrated Chambers", "Осквернённые палаты"],
+          "reward": "Lab Trial 12/12",
+          "trial": true,
+          "action": "Complete final Trial #12 in The Ossuary, get Staff of Purity in Desecrated Chambers, and run Merciless Lab BEFORE Kitava (-30% res penalty)!"
+        },
+        {
+          "id": "p1-a10-kitava",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "An End to Hunger — Kitava → Endgame Maps",
+          "zone": "The Feeding Trough",
+          "zones": ["The Canals", "Каналы", "The Feeding Trough", "Кормушка"],
+          "npc": "Lani / Kirac",
+          "reward": "+2 Passives + Maps",
+          "passives": 2,
+          "quests": ["An End to Hunger"],
+          "action": "Defeat Kitava in The Feeding Trough, talk to Lani for +2 Passive Skill Points, type /passives in chat, and talk to Kirac for Maps."
+        }
+      ]
+    }
+  ]
+}

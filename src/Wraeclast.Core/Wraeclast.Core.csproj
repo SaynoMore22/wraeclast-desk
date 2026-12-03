@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Wraeclast.Core</AssemblyName>
+    <RootNamespace>Wraeclast.Core</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.2.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="data.poe1.json.gz" LogicalName="data.poe1.json.gz" />
+    <EmbeddedResource Include="data.poe2.json.gz" LogicalName="data.poe2.json.gz" />
+  </ItemGroup>
+</Project>

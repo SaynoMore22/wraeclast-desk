@@ -1,0 +1,2007 @@
+{
+  "game": "poe2",
+  "zones": [
+    {
+      "name": "Clearfell",
+      "aliases": [
+        "Clearfell",
+        "Клирфелл"
+      ],
+      "act": "1",
+      "tip": "Follow dirt road NE; Boss spawns near N/NW edge",
+      "variants": [
+        {
+          "label": "SW Entrance",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.42,
+              "y": 0.24,
+              "kind": "bonus",
+              "label": "+10% Cold",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Grelwood",
+              "tag": "Exit"
+            },
+            {
+              "x": 0.74,
+              "y": 0.62,
+              "kind": "waypoint",
+              "label": "Mud Burrow",
+              "tag": "Side"
+            }
+          ]
+        },
+        {
+          "label": "SE Entrance",
+          "entrance": [
+            0.78,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.54,
+              "y": 0.22,
+              "kind": "bonus",
+              "label": "+10% Cold",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.22,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Grelwood",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Grelwood",
+      "aliases": [
+        "The Grelwood",
+        "Grelwood",
+        "Гремучие чащи"
+      ],
+      "act": "1",
+      "tip": "Tree & WP near center; hug outer walls for Red Vale & Grim Tangle",
+      "variants": [
+        {
+          "label": "Center Tree",
+          "entrance": [
+            0.2,
+            0.78
+          ],
+          "markers": [
+            {
+              "x": 0.5,
+              "y": 0.48,
+              "kind": "waypoint",
+              "label": "Tree / WP",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.22,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Red Vale",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.8,
+              "y": 0.28,
+              "kind": "exit",
+              "label": "Grim Tangle",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hunting Grounds",
+      "aliases": [
+        "Hunting Grounds",
+        "The Hunting Grounds",
+        "Охотничьи угодья"
+      ],
+      "act": "1",
+      "tip": "Hug outer perimeter wall — Boss arena & Freythorn sit on opposite edges",
+      "variants": [
+        {
+          "label": "SW Entrance",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.26,
+              "y": 0.26,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.78,
+              "y": 0.34,
+              "kind": "spirit",
+              "label": "Freythorn",
+              "tag": "+30 Spirit"
+            },
+            {
+              "x": 0.72,
+              "y": 0.74,
+              "kind": "exit",
+              "label": "Farmlands",
+              "tag": "Exit"
+            }
+          ]
+        },
+        {
+          "label": "NW Entrance",
+          "entrance": [
+            0.22,
+            0.22
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.26,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.28,
+              "y": 0.78,
+              "kind": "spirit",
+              "label": "Freythorn",
+              "tag": "+30 Spirit"
+            },
+            {
+              "x": 0.78,
+              "y": 0.76,
+              "kind": "exit",
+              "label": "Farmlands",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Freythorn",
+      "aliases": [
+        "Freythorn",
+        "Фрейторн"
+      ],
+      "act": "1",
+      "tip": "Follow ritual trails around the loop; 3 altars unlock the Boss arena",
+      "variants": [
+        {
+          "label": "Ritual Loop",
+          "entrance": [
+            0.22,
+            0.78
+          ],
+          "markers": [
+            {
+              "x": 0.3,
+              "y": 0.36,
+              "kind": "waypoint",
+              "label": "Ritual 1-2",
+              "tag": "Altar"
+            },
+            {
+              "x": 0.66,
+              "y": 0.64,
+              "kind": "waypoint",
+              "label": "Ritual 3",
+              "tag": "Altar"
+            },
+            {
+              "x": 0.76,
+              "y": 0.24,
+              "kind": "spirit",
+              "label": "+30 Spirit",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ogham Farmlands",
+      "aliases": [
+        "Ogham Farmlands",
+        "Фермы Огам"
+      ],
+      "act": "1",
+      "tip": "Lute hut spawns near central field crossroads; Village exit on far edge",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.2,
+            0.76
+          ],
+          "markers": [
+            {
+              "x": 0.5,
+              "y": 0.44,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.8,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Ogham Village",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ogham Village",
+      "aliases": [
+        "Ogham Village",
+        "Деревня Огам"
+      ],
+      "act": "1",
+      "tip": "Check side streets near center for Smithy (Salvage Bench); Boss at far end",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.46,
+              "y": 0.52,
+              "kind": "bonus",
+              "label": "Salvage Bench",
+              "tag": "Bench"
+            },
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Ramparts",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ogham Manor",
+      "aliases": [
+        "Ogham Manor",
+        "Поместье Огам"
+      ],
+      "act": "1",
+      "tip": "Floor 1: find Chapel on outer wing for +20 Max Life before descending",
+      "variants": [
+        {
+          "label": "Floor 1",
+          "entrance": [
+            0.24,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.28,
+              "y": 0.28,
+              "kind": "bonus",
+              "label": "+20 Max Life",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.78,
+              "y": 0.26,
+              "kind": "exit",
+              "label": "Stairs Down",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Traitor's Passage",
+      "aliases": [
+        "Traitor's Passage",
+        "Проход изменника"
+      ],
+      "act": "2",
+      "tip": "Follow glowing runes on walls to find Balbala's seal (1st Ascendancy)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.78
+          ],
+          "markers": [
+            {
+              "x": 0.58,
+              "y": 0.34,
+              "kind": "trial",
+              "label": "1st Ascendancy",
+              "tag": "Trial"
+            },
+            {
+              "x": 0.8,
+              "y": 0.72,
+              "kind": "exit",
+              "label": "Halani Gates",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Keth",
+      "aliases": [
+        "Keth",
+        "Кет"
+      ],
+      "act": "2",
+      "tip": "Hug outer cliff wall to find Kabala's Venom Pit (+2 Passives)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.78
+          ],
+          "markers": [
+            {
+              "x": 0.3,
+              "y": 0.26,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.78,
+              "y": 0.28,
+              "kind": "exit",
+              "label": "Lost City",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Valley of the Titans",
+      "aliases": [
+        "Valley of the Titans",
+        "Долина титанов"
+      ],
+      "act": "2",
+      "tip": "Waypoint & Relic Altar sit together near the upper ridge",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "kind": "bonus",
+              "label": "Flask Buff",
+              "tag": "Altar"
+            },
+            {
+              "x": 0.8,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Titan Grotto",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deshar",
+      "aliases": [
+        "Deshar",
+        "Дешар"
+      ],
+      "act": "2",
+      "tip": "Push diagonally across terraces; check alcoves for Final Letter (+2 Passives)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.56,
+              "y": 0.48,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Path of Mourning",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Spires of Deshar",
+      "aliases": [
+        "The Spires of Deshar",
+        "Spires of Deshar",
+        "Шпили Дешара"
+      ],
+      "act": "2",
+      "tip": "Check side platforms along the main spine for Sisters Shrine (+10% Light Res)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.42,
+              "y": 0.34,
+              "kind": "bonus",
+              "label": "+10% Light Res",
+              "tag": "Shrine"
+            },
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Boss Arena",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jungle Ruins",
+      "aliases": [
+        "Jungle Ruins",
+        "Руины джунглей"
+      ],
+      "act": "3",
+      "tip": "Cut diagonally through ruins; Silverfist arena & Venom Crypts sit off main road",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.54,
+              "y": 0.3,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.26,
+              "y": 0.34,
+              "kind": "bonus",
+              "label": "Venom Crypts",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.8,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Infested Barrens",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Azak Bog",
+      "aliases": [
+        "The Azak Bog",
+        "Azak Bog",
+        "Болото Азак"
+      ],
+      "act": "3",
+      "tip": "Follow solid shoreline & torches to the far corner for Ignagduk (+30 Spirit)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "spirit",
+              "label": "+30 Spirit",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chimeral Wetlands",
+      "aliases": [
+        "Chimeral Wetlands",
+        "Топи Химеры"
+      ],
+      "act": "3",
+      "tip": "Follow perimeter walls to Temple of Chaos (2nd Ascendancy) & Machinarium",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.32,
+              "y": 0.24,
+              "kind": "trial",
+              "label": "2nd Ascendancy",
+              "tag": "Trial"
+            },
+            {
+              "x": 0.8,
+              "y": 0.28,
+              "kind": "exit",
+              "label": "Machinarium",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jiquani's Machinarium",
+      "aliases": [
+        "Jiquani's Machinarium",
+        "Машинариум Джикуани"
+      ],
+      "act": "3",
+      "tip": "Grab Small Soul Cores off 90-degree side rooms; Blackjaw sits in side wing (+10% Fire)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.28,
+              "y": 0.32,
+              "kind": "bonus",
+              "label": "+10% Fire Res",
+              "tag": "Boss"
+            },
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Sanctum",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Drowned City",
+      "aliases": [
+        "The Drowned City",
+        "Drowned City",
+        "Затопленный город"
+      ],
+      "act": "3",
+      "tip": "Hug left/north wall for Molten Vault (Reforging Bench); far edge to Apex of Filth",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.28,
+              "y": 0.28,
+              "kind": "bonus",
+              "label": "Molten Vault",
+              "tag": "Bench"
+            },
+            {
+              "x": 0.8,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Apex of Filth",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aggorat",
+      "aliases": [
+        "Aggorat",
+        "Аггорат"
+      ],
+      "act": "3",
+      "tip": "Stab Sacrificial Heart at the central blood altar (+2 Passives) before Black Chambers",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.52,
+              "y": 0.44,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Altar"
+            },
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Black Chambers",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Isle of Kin",
+      "aliases": [
+        "Isle of Kin",
+        "Остров Родичей"
+      ],
+      "act": "4",
+      "tip": "Follow coastline perimeter toward the inland boss arena (+2 Passives)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.74,
+              "y": 0.26,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Abandoned Prison",
+      "aliases": [
+        "Abandoned Prison",
+        "Заброшенная тюрьма"
+      ],
+      "act": "4",
+      "tip": "Check cellblock wings for Goddess of Justice shrine (+30% Flask Recovery)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.48,
+              "y": 0.34,
+              "kind": "bonus",
+              "label": "+30% Flask",
+              "tag": "Shrine"
+            },
+            {
+              "x": 0.8,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Solitary",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Halls of the Dead",
+      "aliases": [
+        "Halls of the Dead",
+        "Eye of Hinekora",
+        "Залы Мёртвых",
+        "Око Хинекоры"
+      ],
+      "act": "4",
+      "tip": "Complete all 3 Tattoo trials along the main path; Boss at the end (+2 Passives)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.46,
+              "y": 0.5,
+              "kind": "bonus",
+              "label": "Tattoos / Mana",
+              "tag": "Trial"
+            },
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kriar Village",
+      "aliases": [
+        "Kriar Village",
+        "Деревня Криар"
+      ],
+      "act": "5",
+      "tip": "Push along the village road to Lythara's arena for the final +40 Spirit!",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "spirit",
+              "label": "+40 Spirit",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Red Vale",
+      "aliases": [
+        "The Red Vale",
+        "Red Vale",
+        "Красная долина"
+      ],
+      "act": "1",
+      "tip": "3 Obelisks sit near the outer edges; Rust King guards the 3rd Obelisk",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.24,
+              "y": 0.28,
+              "kind": "waypoint",
+              "label": "Obelisk 1",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.74,
+              "y": 0.24,
+              "kind": "waypoint",
+              "label": "Obelisk 2",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.78,
+              "y": 0.72,
+              "kind": "exit",
+              "label": "Rust King (3)",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Grim Tangle",
+      "aliases": [
+        "The Grim Tangle",
+        "Grim Tangle",
+        "Мрачные заросли"
+      ],
+      "act": "1",
+      "tip": "Follow root corridors NE toward Cemetery of the Eternals",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Cemetery",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cemetery of the Eternals",
+      "aliases": [
+        "Cemetery of the Eternals",
+        "Кладбище вечных"
+      ],
+      "act": "1",
+      "tip": "Clear both Mausoleum & Tomb of the Consort along outer walls, then Lachlann at center",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.26,
+              "y": 0.26,
+              "kind": "waypoint",
+              "label": "Mausoleum",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.78,
+              "y": 0.28,
+              "kind": "waypoint",
+              "label": "Tomb of Consort",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.54,
+              "y": 0.52,
+              "kind": "exit",
+              "label": "Lachlann -> Hunting",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Manor Ramparts",
+      "aliases": [
+        "The Manor Ramparts",
+        "Manor Ramparts",
+        "Укрепления поместья"
+      ],
+      "act": "1",
+      "tip": "Push along the castle battlements NE to Ogham Manor entrance",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.2,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Ogham Manor",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vastiri Outskirts",
+      "aliases": [
+        "Vastiri Outskirts",
+        "Окраины Вастири"
+      ],
+      "act": "2",
+      "tip": "Follow canyon walls to Rathbreaker's cliff arena, then enter Ardura Caravan",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Rathbreaker",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mawdun Quarry",
+      "aliases": [
+        "Mawdun Quarry",
+        "Mawdun Mine",
+        "Карьер Мавдун",
+        "Шахта Мавдун"
+      ],
+      "act": "2",
+      "tip": "Follow mine tracks and cliff edges to Rudja / Mawdun Mine exit",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Mawdun Exit",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Halani Gates",
+      "aliases": [
+        "The Halani Gates",
+        "Halani Gates",
+        "Врата Халани"
+      ],
+      "act": "2",
+      "tip": "Linear bridge push to Jamanra's ambush",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.2,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Jamanra Gate",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mastodon Badlands",
+      "aliases": [
+        "Mastodon Badlands",
+        "The Bone Pits",
+        "Костяные ямы"
+      ],
+      "act": "2",
+      "tip": "Hug outer cliff edge to find The Bone Pits & Sun Clan Relic",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.26,
+              "kind": "exit",
+              "label": "Bone Pits",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Lost City",
+      "aliases": [
+        "The Lost City",
+        "Buried Shrines",
+        "Затерянный город"
+      ],
+      "act": "2",
+      "tip": "Follow ruined corridors to Buried Shrines & Essence of Water",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Buried Shrines",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Dreadnought",
+      "aliases": [
+        "The Dreadnought",
+        "Dreadnought Vanguard",
+        "Дредноут"
+      ],
+      "act": "2",
+      "tip": "Push forward across the caravan decks to Jamanra (Act 2 Boss)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.2,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.8,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Jamanra (Act 3)",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sandswept Marsh",
+      "aliases": [
+        "Sandswept Marsh",
+        "Песчаные топи"
+      ],
+      "act": "3",
+      "tip": "Follow shoreline NE to Ziggurat Encampment",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Ziggurat Camp",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Venom Crypts",
+      "aliases": [
+        "The Venom Crypts",
+        "Venom Crypts",
+        "Крипты яда"
+      ],
+      "act": "3",
+      "tip": "Loot Corpse-snake Venom in the far chamber for Servi's permanent buff",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.26,
+              "kind": "bonus",
+              "label": "Permanent Buff",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infested Barrens",
+      "aliases": [
+        "Infested Barrens",
+        "Заражённые пустоши"
+      ],
+      "act": "3",
+      "tip": "Hug perimeter for Azak Bog (+30 Spirit), Chimeral Wetlands (2nd Ascendancy) & Machinarium",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.26,
+              "y": 0.26,
+              "kind": "spirit",
+              "label": "Azak Bog",
+              "tag": "+30 Spirit"
+            },
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "trial",
+              "label": "Chimeral Wetlands",
+              "tag": "Ascendancy"
+            },
+            {
+              "x": 0.76,
+              "y": 0.74,
+              "kind": "exit",
+              "label": "Machinarium",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Molten Vault",
+      "aliases": [
+        "The Molten Vault",
+        "Molten Vault",
+        "Расплавленное хранилище"
+      ],
+      "act": "3",
+      "tip": "Push down the forge corridors to Mektul (Reforging Bench)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "bonus",
+              "label": "Reforging Bench",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Utzaal",
+      "aliases": [
+        "Utzaal",
+        "The Apex of Filth",
+        "Утзааль",
+        "Вершина скверны"
+      ],
+      "act": "3",
+      "tip": "Loot Sacrificial Heart from mobs while pushing NE toward Aggorat (+2 Passives)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "passive",
+              "label": "Aggorat",
+              "tag": "+2 Passives"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Black Chambers",
+      "aliases": [
+        "The Black Chambers",
+        "Black Chambers",
+        "Чёрные покои"
+      ],
+      "act": "3",
+      "tip": "Push straight through the chambers to Doryani (Act 3 Boss -> Act 4)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.22,
+              "kind": "exit",
+              "label": "Doryani (Act 4)",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Journey's End",
+      "aliases": [
+        "Journey's End",
+        "Конец пути"
+      ],
+      "act": "4",
+      "tip": "Follow path to Omniphobia (+2 Passives) & Act 4 finale",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.24,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Holten",
+      "aliases": [
+        "Holten",
+        "The Curse of Holten",
+        "Холтен"
+      ],
+      "act": "5",
+      "tip": "Clear Holten estate boss for +2 Passives",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.76,
+              "y": 0.26,
+              "kind": "passive",
+              "label": "+2 Passives",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mausoleum of the Praetor",
+      "aliases": [
+        "Mausoleum of the Praetor"
+      ],
+      "act": "1",
+      "tip": "Follow the real Mausoleum of the Praetor layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tomb of the Consort",
+      "aliases": [
+        "Tomb of the Consort"
+      ],
+      "act": "1",
+      "tip": "Follow the real Tomb of the Consort layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Titan Grotto",
+      "aliases": [
+        "The Titan Grotto"
+      ],
+      "act": "2",
+      "tip": "Follow the real The Titan Grotto layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Path of Mourning",
+      "aliases": [
+        "Path of Mourning"
+      ],
+      "act": "2",
+      "tip": "Follow the real Path of Mourning layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Dreadnought Vanguard",
+      "aliases": [
+        "The Dreadnought Vanguard"
+      ],
+      "act": "2",
+      "tip": "Follow the real The Dreadnought Vanguard layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jiquani's Sanctum",
+      "aliases": [
+        "Jiquani's Sanctum"
+      ],
+      "act": "3",
+      "tip": "Follow the real Jiquani's Sanctum layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Matlan Waterways",
+      "aliases": [
+        "The Matlan Waterways"
+      ],
+      "act": "3",
+      "tip": "Follow the real The Matlan Waterways layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apex of Filth",
+      "aliases": [
+        "Apex of Filth"
+      ],
+      "act": "3",
+      "tip": "Follow the real Apex of Filth layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Temple of Kopec",
+      "aliases": [
+        "Temple of Kopec"
+      ],
+      "act": "3",
+      "tip": "Follow the real Temple of Kopec layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Volcanic Warrens",
+      "aliases": [
+        "Volcanic Warrens"
+      ],
+      "act": "4",
+      "tip": "Follow the real Volcanic Warrens layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kedge Bay",
+      "aliases": [
+        "Kedge Bay"
+      ],
+      "act": "4",
+      "tip": "Follow the real Kedge Bay layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shrike Island",
+      "aliases": [
+        "Shrike Island"
+      ],
+      "act": "4",
+      "tip": "Follow the real Shrike Island layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Whakapanu Island",
+      "aliases": [
+        "Whakapanu Island"
+      ],
+      "act": "4",
+      "tip": "Follow the real Whakapanu Island layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Singing Caverns",
+      "aliases": [
+        "Singing Caverns"
+      ],
+      "act": "4",
+      "tip": "Follow the real Singing Caverns layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Solitary Confinement",
+      "aliases": [
+        "Solitary Confinement"
+      ],
+      "act": "4",
+      "tip": "Follow the real Solitary Confinement layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arastas",
+      "aliases": [
+        "Arastas"
+      ],
+      "act": "4",
+      "tip": "Follow the real Arastas layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Excavation",
+      "aliases": [
+        "Excavation"
+      ],
+      "act": "4",
+      "tip": "Follow the real Excavation layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ngakanu",
+      "aliases": [
+        "Ngakanu"
+      ],
+      "act": "4",
+      "tip": "Follow the real Ngakanu layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Heart of the Tribe",
+      "aliases": [
+        "Heart of the Tribe"
+      ],
+      "act": "4",
+      "tip": "Follow the real Heart of the Tribe layout map",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Next Zone",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mud Burrow",
+      "aliases": [
+        "Mud Burrow",
+        "Грязная нора"
+      ],
+      "act": "1",
+      "tip": "Follow tunnels to the far chamber for the Devourer boss",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "passive",
+              "label": "Boss",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mawdun Mine",
+      "aliases": [
+        "Mawdun Mine",
+        "Шахта Мавдуна"
+      ],
+      "act": "2",
+      "tip": "Follow mine rails to the far chamber for Rudja (Boss)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "passive",
+              "label": "Boss",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Buried Shrines",
+      "aliases": [
+        "Buried Shrines",
+        "Погребённые святилища"
+      ],
+      "act": "2",
+      "tip": "Push to the far shrine arena for Azarian (Essence of Water)",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "passive",
+              "label": "Boss",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Bone Pits",
+      "aliases": [
+        "The Bone Pits",
+        "Bone Pits",
+        "Костяные ямы"
+      ],
+      "act": "2",
+      "tip": "Clear to the far ridge for the Sun Clan Relic boss",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "passive",
+              "label": "Boss",
+              "tag": "Quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Eye of Hinekora",
+      "aliases": [
+        "Eye of Hinekora",
+        "Око Хинекоры"
+      ],
+      "act": "4",
+      "tip": "Complete the spirit trials and enter Halls of the Dead",
+      "variants": [
+        {
+          "label": "Standard",
+          "entrance": [
+            0.22,
+            0.8
+          ],
+          "markers": [
+            {
+              "x": 0.52,
+              "y": 0.48,
+              "kind": "bonus",
+              "label": "Trial",
+              "tag": "Quest"
+            },
+            {
+              "x": 0.78,
+              "y": 0.24,
+              "kind": "exit",
+              "label": "Halls of the Dead",
+              "tag": "Exit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

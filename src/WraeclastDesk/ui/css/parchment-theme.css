@@ -1,0 +1,1223 @@
+/* ── Atlas of the Worlds — Strict 84% Two-Page Book Spread, 5-Behind/1-Front Bookmarks & Monochrome TemplarsOath Ink ── */
+
+:root {
+  --candle-int: 0.92;
+  --candle-x: 93%;
+  --candle-y: 7%;
+  --flame-tilt: 0deg;
+  --flame-sx: 1;
+  --flame-sy: 1;
+  --ui-font-scale: 1.12;
+  /* Adaptive theme tokens (Standard skin defaults; overridden by photorealistic league desk skins) */
+  --skin-desk: url('../img/oak-desk.webp');
+  --skin-accent: #631c16;
+  --skin-accent-hover: #7a241c;
+  --skin-candle-core: 255, 206, 112;
+  --skin-candle-mid: 255, 152, 52;
+  --skin-candle-filter: brightness(1);
+  --skin-mote-core: 255, 244, 206;
+  --skin-mote-mid: 255, 198, 92;
+  /* Hand-drawn quill ink strokes (replace sterile straight 1px CSS ruler lines) */
+  --ink-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M3 4.6 Q58 2.4 128 4.4 T266 3.7 T397 4.2' fill='none' stroke='%233d230e' stroke-opacity='0.34' stroke-width='1.35' stroke-linecap='round'/%3E%3Cpath d='M22 4.1 Q110 5.4 205 3.6 T378 4.5' fill='none' stroke='%233d230e' stroke-opacity='0.14' stroke-width='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ink-flourish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M8 6.4 Q96 4.0 184 5.9 M216 5.9 Q304 4.2 392 6.3' fill='none' stroke='%23341d0b' stroke-opacity='0.64' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M36 9.1 Q112 7.8 186 8.6 M214 8.6 Q288 7.7 364 9.0' fill='none' stroke='%23341d0b' stroke-opacity='0.36' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M200 2.0 L207 6.0 L200 10.0 L193 6.0 Z' fill='%23341d0b' fill-opacity='0.66'/%3E%3C/svg%3E");
+  --ink-strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.2 Q64 4.2 132 6.4 T258 4.6' fill='none' stroke='%234b2c13' stroke-opacity='0.78' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M6 5.6 Q86 7.8 176 5.1 T254 6.2' fill='none' stroke='%234b2c13' stroke-opacity='0.28' stroke-width='0.95' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ink-vrule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 400' preserveAspectRatio='none'%3E%3Cpath d='M4.4 4 Q2.5 102 4.3 200 T3.8 396' fill='none' stroke='%233d230e' stroke-opacity='0.32' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Photorealistic League Desk & Lighting Themes (Book pages & bookmarks stay 100% Standard!) */
+body.grimoire-theme[data-league-theme="rites"] {
+  --skin-desk: url('../img/desk-rites.webp');
+  --skin-candle-core: 255, 118, 62;
+  --skin-candle-mid: 204, 34, 22;
+  --skin-candle-filter: hue-rotate(-18deg) saturate(1.42) brightness(1.02);
+  --skin-mote-core: 255, 196, 136;
+  --skin-mote-mid: 255, 88, 44;
+}
+
+body.grimoire-theme[data-league-theme="umbra"] {
+  --skin-desk: url('../img/desk-umbra.webp');
+  --skin-candle-core: 176, 218, 255;
+  --skin-candle-mid: 118, 88, 214;
+  --skin-candle-filter: hue-rotate(190deg) saturate(1.25) brightness(1.06);
+  --skin-mote-core: 224, 238, 255;
+  --skin-mote-mid: 154, 176, 255;
+}
+
+body.grimoire-theme[data-league-theme="conquerors"] {
+  --skin-desk: url('../img/desk-conquerors.webp');
+  --skin-candle-core: 255, 216, 132;
+  --skin-candle-mid: 208, 144, 52;
+  --skin-candle-filter: hue-rotate(6deg) saturate(1.12) brightness(1.06);
+  --skin-mote-core: 255, 244, 206;
+  --skin-mote-mid: 244, 198, 102;
+}
+
+/* Full-scene chaotic candlelight illumination overlay across desk, book & pages */
+.candle-scene-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 960;
+  background:
+    radial-gradient(ellipse 92% 88% at var(--candle-x) var(--candle-y),
+      rgba(var(--skin-candle-core, 255, 206, 112), calc(0.24 * var(--candle-int))) 0%,
+      rgba(var(--skin-candle-mid, 255, 152, 52), calc(0.11 * var(--candle-int))) 35%,
+      rgba(24, 12, 4, 0) 68%),
+    radial-gradient(ellipse 125% 120% at var(--candle-x) var(--candle-y),
+      transparent 48%,
+      rgba(12, 6, 2, calc(0.36 * (1.28 - var(--candle-int)))) 100%);
+  transition: background 0.55s ease;
+}
+
+body.grimoire-theme {
+  --bg: #e2d3b3;
+  --bg-2: #d8c6a1;
+  --panel: rgba(246, 238, 218, 0.50);
+  --panel-2: rgba(235, 222, 194, 0.72);
+  --panel-3: rgba(224, 208, 174, 0.88);
+  --line: rgba(64, 38, 16, 0.24);
+  --line-2: rgba(64, 38, 16, 0.38);
+  --line-gold: rgba(110, 30, 24, 0.55);
+  --text: #0e0602;
+  --muted: #2e1b0b;
+  --faint: #4a3119;
+  --gold: #4d2904;
+  --gold-2: #331902;
+  --gold-dim: rgba(138, 92, 28, 0.17);
+  --gold-ring: rgba(110, 30, 24, 0.22);
+  --good: #124a26;
+  --bad: #6e150f;
+  --normal: #1e1106;
+  --magic: #16336b;
+  --rare: #5c3802;
+  --unique: #6b2907;
+  --gem: #084a44;
+  --currency: #4a3008;
+  --card: #0f4061;
+  --prefix: #16336b;
+  --suffix: #124a26;
+  --implicit: #401b63;
+  --crafted: #1d3563;
+  --fractured: #5c3604;
+  --font: "TemplarsOath", "Palatino Linotype", Georgia, serif;
+  --serif: "TemplarsOath", "Cinzel", Georgia, serif;
+  --mono: "TemplarsOath", Georgia, serif;
+  color-scheme: light;
+  background: #0e0a07;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: calc(clamp(15px, 1.05vw, 18.5px) * var(--ui-font-scale, 1.12));
+  line-height: 1.44;
+  font-synthesis-weight: auto;
+  letter-spacing: 0.015em;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Native crisp DirectWrite/ClearType vector rendering — zero blurry stroke/shadow/3D rasterization! */
+body.grimoire-theme .ch-title,
+body.grimoire-theme .book-kpi-cell .value,
+body.grimoire-theme .campaign-stats .stat .value,
+body.grimoire-theme .step.step-v2:not(.done) h3,
+body.grimoire-theme .table td.num {
+  font-weight: 700;
+}
+
+body.grimoire-theme .btn.primary,
+body.grimoire-theme .segmented button.on,
+body.grimoire-theme .act-chip.on,
+body.grimoire-theme .filter-chip.on,
+body.grimoire-theme .book-act-tab.on {
+  text-shadow: 0 1px 1px rgba(14, 4, 2, 0.85);
+}
+
+/* ── Dark Oak Desk (~15% atmospheric oak rim + live candle around the 84% open book) ── */
+body.grimoire-theme .desk {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 36px 4% 44px;
+  background: var(--skin-desk) center / cover no-repeat, #0e0a07;
+  overflow: hidden;
+  transition: background-image 0.6s ease;
+}
+
+body.grimoire-theme.book-zooming .book-workspace {
+  animation: bookCameraZoomIn 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bookCameraZoomIn {
+  from { transform: scale(0.91); opacity: 0.78; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ── 84% Scaled Physical Open Book Wrapper ── */
+body.grimoire-theme .book-workspace {
+  position: relative;
+  width: min(88vw, 1480px);
+  height: min(84vh, 880px);
+  aspect-ratio: 1120 / 670;
+  max-width: 100%;
+  max-height: 100%;
+  perspective: 2400px;
+}
+
+/* ── Realistic Draped Silk Fabric Bookmarks: 5 tucked BEHIND pages, ONLY 1 active drapes OVER front ── */
+.bookmarks-layer {
+  position: absolute;
+  top: -32px;
+  left: 8.6%;
+  right: 8.6%;
+  height: 108px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6.5%;
+  pointer-events: none;
+}
+
+.bookmarks-back { z-index: 5; }
+.bookmarks-front { z-index: 25; }
+
+.bm-group {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+
+.bm {
+  position: relative;
+  width: 86px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 10px 4px 18px;
+  border: none;
+  border-radius: 5px 5px 0 0;
+  transform-origin: top center;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 50% calc(100% - 14px), 3% 100%);
+  /* Multi-layered woven silk sheen + top bend shadow where ribbon folds over the page edge */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(255, 224, 178, 0.14) 24%, rgba(255, 210, 150, 0.05) 48%, rgba(0, 0, 0, 0.12) 78%, rgba(0, 0, 0, 0.38) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 232, 186, 0.045) 0 1.5px, transparent 1.5px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0 1.5px, transparent 1.5px 4px),
+    linear-gradient(180deg, #1b0504 0%, #3d0c0a 9%, #691b16 24%, #7a211b 54%, #521410 86%, #310a08 100%);
+  color: #f3dba2;
+  font-family: "TemplarsOath", "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(10, 2, 1, 0.98);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 214, 152, 0.22),
+    inset 2px 0 2px rgba(235, 198, 122, 0.28),
+    inset -2px 0 2px rgba(235, 198, 122, 0.28);
+  filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.68));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+/* Fine gold-thread hem stitching along ribbon edges */
+.bm::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 14px;
+  left: 5px;
+  right: 5px;
+  border-left: 1px dashed rgba(242, 208, 134, 0.45);
+  border-right: 1px dashed rgba(242, 208, 134, 0.45);
+  pointer-events: none;
+}
+
+/* Subtle horizontal crease highlight right where the fabric bends over the top of the book */
+.bm::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(180deg, rgba(255, 224, 168, 0.22), transparent);
+  pointer-events: none;
+}
+
+/* Inactive silk ribbons tucked BEHIND top page edge */
+.bookmarks-back .bm {
+  pointer-events: auto;
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+.bookmarks-back .bm:hover {
+  transform: translateY(-13px);
+  color: #fff6d6;
+  opacity: 1;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.84));
+}
+.bookmarks-back .bm:hover .bookmark-const {
+  background-color: #fff4cc;
+  filter: drop-shadow(0 1px 0 rgba(18, 5, 2, 0.95)) drop-shadow(0 0 6px rgba(255, 218, 128, 0.55));
+}
+.bookmarks-back .bm.on {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+/* Front layer: ONLY the 1 active silk ribbon drapes smoothly OVER the open page */
+.bookmarks-front .bm {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px) scaleY(0.76);
+}
+.bookmarks-front .bm.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(14px) scaleY(1);
+  color: #fff6d8;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.30) 0%, rgba(255, 232, 186, 0.18) 26%, rgba(255, 216, 158, 0.06) 50%, rgba(0, 0, 0, 0.10) 78%, rgba(0, 0, 0, 0.34) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 236, 192, 0.06) 0 1.5px, transparent 1.5px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 1.5px, transparent 1.5px 4px),
+    linear-gradient(180deg, #270706 0%, #52130f 9%, #8a261e 24%, #a12e24 54%, #6a1a14 86%, #3f0e0a 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 224, 162, 0.34),
+    inset 2px 0 2px rgba(250, 222, 152, 0.48),
+    inset -2px 0 2px rgba(250, 222, 152, 0.48);
+  filter: drop-shadow(2px 9px 14px rgba(0, 0, 0, 0.78));
+  animation: ribbonDrapeIn 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ribbonDrapeIn {
+  0%   { opacity: 0.15; transform: translateY(-12px) scaleY(0.68); }
+  65%  { opacity: 1;    transform: translateY(16px)  scaleY(1.02); }
+  100% { opacity: 1;    transform: translateY(14px)  scaleY(1); }
+}
+
+.bm-home {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(255, 230, 178, 0.15) 26%, rgba(0, 0, 0, 0.36) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 236, 188, 0.05) 0 1.5px, transparent 1.5px 4px),
+    linear-gradient(180deg, #1a1008 0%, #3d2814 14%, #5c3f21 55%, #2f1e0e 100%);
+}
+
+/* Bold gold-thread embroidered constellation icons (clearly visible on crimson silk!) */
+.bookmark-const {
+  display: block;
+  width: 42px;
+  height: 36px;
+  background-color: #f4d692;
+  -webkit-mask-image: var(--bm-mask);
+  mask-image: var(--bm-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  filter: drop-shadow(0 1px 1px rgba(18, 5, 2, 0.96)) drop-shadow(0 0 3px rgba(255, 214, 122, 0.32));
+  transition: background-color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.bookmarks-front .bm.on .bookmark-const {
+  background-color: #fff2c4;
+  filter: drop-shadow(0 1px 1px rgba(18, 5, 2, 0.98)) drop-shadow(0 0 7px rgba(255, 222, 138, 0.62));
+}
+
+.bm[data-view="campaign"] .bookmark-const,
+.bm-atlas-icon { --bm-mask: url('../img/const-campaign-emb.png'); }
+.bm[data-view="market"]   .bookmark-const { --bm-mask: url('../img/const-market-emb.png'); }
+.bm[data-view="scanner"]  .bookmark-const { --bm-mask: url('../img/const-scanner-emb.png'); }
+.bm[data-view="maps"]     .bookmark-const { --bm-mask: url('../img/const-maps-emb.png'); }
+.bm[data-view="settings"] .bookmark-const { --bm-mask: url('../img/const-settings-emb.png'); }
+
+/* ── Physical Open Book Spread Sheet (sits cleanly IN FRONT of inactive bookmarks!) ── */
+body.grimoire-theme .book-sheet {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 7px;
+  background: url('../img/book-spread.webp') center / 100% 100% no-repeat;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.90),
+    0 8px 22px rgba(0, 0, 0, 0.72);
+  /* Strictly INSIDE the filigree ink border and bright parchment area! */
+  padding: 7.4% 8.6% 6.6% 8.6%;
+  overflow: hidden;
+}
+
+body.grimoire-theme .view {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.28s ease-out;
+}
+body.grimoire-theme .view.turning-out {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+body.grimoire-theme .view.revealing .book-col-left {
+  opacity: 0;
+  animation: bookPageInkReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.02s forwards;
+}
+body.grimoire-theme .view.revealing .book-col-right {
+  opacity: 0;
+  animation: bookPageInkReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+@keyframes bookPageInkReveal {
+  0%   { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+body.grimoire-theme .view-root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── True Two-Page Book Spread Grid (100% transparent — ZERO visible box edges!) ── */
+.book-spread {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5.4%;
+}
+
+.book-col {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.book-col-left,
+.book-col-right {
+  background: transparent;
+}
+
+/* Dedicated curved page-turn canvas right inside the zoomed open book for bookmark switching */
+.desk-turn-canvas {
+  position: absolute;
+  left: 5.54%;
+  top: 2.0%;
+  width: 88.92%;
+  height: 96.0%;
+  pointer-events: none;
+  z-index: 22;
+  display: none;
+}
+.desk-turn-canvas.active {
+  display: block;
+}
+
+.book-col-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Engraved chapter title at the top of each page (scales adaptively with --ui-font-scale!) */
+.ch-title {
+  font-family: "TemplarsOath", "Cinzel", Georgia, serif;
+  font-size: calc(clamp(22px, 1.55vw, 28px) * var(--ui-font-scale, 1.12));
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #120702;
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: none;
+  background-image: var(--ink-flourish);
+  background-position: center bottom;
+  background-size: 100% 10px;
+  background-repeat: no-repeat;
+  flex: none;
+}
+
+.ch-sub {
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: calc(13px * var(--ui-font-scale, 1.12));
+  letter-spacing: 0.04em;
+  color: #3d2410;
+  text-transform: uppercase;
+}
+
+/* Discreet desk footer bar below the open book */
+.desk-footer {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.84);
+  border: 1px solid rgba(217, 174, 98, 0.28);
+  backdrop-filter: blur(6px);
+  z-index: 30;
+}
+
+.desk-game-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.grimoire-theme .desk-footer .game-pill {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(217, 174, 98, 0.24);
+  color: rgba(232, 214, 182, 0.82);
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+body.grimoire-theme .desk-footer .game-pill.live {
+  background: rgba(34, 92, 54, 0.35);
+  border-color: rgba(112, 224, 148, 0.45);
+  color: #b4f5c7;
+}
+
+/* ── Monochrome Ink-on-Parchment Controls, Ledger Tables & Scrollbars ── */
+body.grimoire-theme ::-webkit-scrollbar { width: 6px; height: 6px; }
+body.grimoire-theme ::-webkit-scrollbar-thumb { background: rgba(74, 46, 18, 0.34); border-radius: 99px; }
+body.grimoire-theme ::-webkit-scrollbar-thumb:hover { background: rgba(74, 46, 18, 0.56); }
+
+/* Pure ink-on-parchment layout — NO semi-transparent card boxes! Separated only by sepia ink rules. */
+body.grimoire-theme .card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(64, 38, 16, 0.28);
+  border-radius: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+  box-shadow: none;
+}
+body.grimoire-theme .card:last-child {
+  border-bottom: none;
+}
+
+body.grimoire-theme .btn {
+  height: auto;
+  min-height: calc(28px * var(--ui-font-scale, 1.12));
+  padding: 5px 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(110, 72, 32, 0.10);
+  border: 1px solid rgba(64, 38, 16, 0.44);
+  border-radius: 2px;
+  color: #140802;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: calc(13.5px * var(--ui-font-scale, 1.12));
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.grimoire-theme .btn:hover {
+  background: rgba(110, 72, 32, 0.20);
+  border-color: #631c16;
+  color: #0e0602;
+}
+
+body.grimoire-theme .btn.primary {
+  background: #631c16;
+  border-color: #4a120d;
+  color: #faecc8;
+  box-shadow: none;
+}
+
+body.grimoire-theme .btn.primary:hover {
+  background: #7a241c;
+  color: #fff5dc;
+}
+
+body.grimoire-theme .btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #3d2410;
+}
+body.grimoire-theme .btn.ghost:hover {
+  background: rgba(92, 58, 24, 0.12);
+  color: #0e0602;
+}
+
+body.grimoire-theme .input,
+body.grimoire-theme select.input {
+  height: auto;
+  min-height: calc(29px * var(--ui-font-scale, 1.12));
+  padding: 4px 10px;
+  line-height: 1.3;
+  background: rgba(255, 250, 238, 0.42);
+  border: 1px solid rgba(64, 38, 16, 0.42);
+  border-radius: 2px;
+  color: #0e0602;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: calc(14px * var(--ui-font-scale, 1.12));
+  font-weight: 600;
+}
+
+body.grimoire-theme .input:focus {
+  background: rgba(255, 250, 238, 0.95);
+  border-color: #631c16;
+  box-shadow: 0 0 0 2px rgba(110, 30, 24, 0.16);
+}
+
+body.grimoire-theme .check {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(252, 246, 232, 0.72);
+  border: 1.5px solid #2b180a;
+}
+body.grimoire-theme .check:checked {
+  background: #3b2410;
+  border-color: #3b2410;
+  box-shadow: none;
+}
+body.grimoire-theme .check:checked::after {
+  border-color: #f6e7c6;
+}
+
+body.grimoire-theme .toggle {
+  background: rgba(74, 46, 18, 0.24);
+  border: 1px solid rgba(64, 38, 16, 0.38);
+}
+body.grimoire-theme .toggle::after { background: #f7edd6; }
+body.grimoire-theme .toggle:checked { background: #631c16; }
+body.grimoire-theme .toggle:checked::after { background: #fff6e0; }
+
+body.grimoire-theme .segmented {
+  background: rgba(244, 234, 210, 0.56);
+  border: 1px solid rgba(64, 38, 16, 0.42);
+  border-radius: 3px;
+  padding: 2px;
+}
+body.grimoire-theme .segmented button {
+  color: #382210;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  padding: 2px 9px;
+  border-radius: 2px;
+}
+body.grimoire-theme .segmented button:hover:not(.on) { color: #140903; }
+body.grimoire-theme .segmented button.on {
+  background: #261509;
+  color: #f6e7c6;
+  box-shadow: none;
+}
+
+body.grimoire-theme .dropdown > button {
+  height: auto;
+  min-height: calc(29px * var(--ui-font-scale, 1.12));
+  padding: 4px 10px;
+  line-height: 1.25;
+  background: rgba(252, 246, 232, 0.74);
+  border: 1px solid rgba(64, 38, 16, 0.36);
+  border-radius: 3px;
+  color: #140903;
+  font-size: calc(13px * var(--ui-font-scale, 1.12));
+}
+body.grimoire-theme .dropdown ul {
+  background: #efe3c6;
+  border: 1px solid rgba(64, 38, 16, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(24, 12, 4, 0.34);
+}
+body.grimoire-theme .dropdown li { color: #241408; font-size: 12.5px; }
+body.grimoire-theme .dropdown li:hover { background: rgba(110, 68, 24, 0.14); }
+body.grimoire-theme .dropdown li.on { background: rgba(99, 28, 22, 0.16); color: #631c16; }
+
+body.grimoire-theme input[type=range] { background: rgba(64, 38, 16, 0.24); }
+body.grimoire-theme input[type=range]::-webkit-slider-thumb {
+  background: #4f2c0d;
+  border-color: #f6ebd0;
+  box-shadow: none;
+}
+
+/* ── Ledger Tables (Market, Maps, Rumours) ── */
+body.grimoire-theme .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+body.grimoire-theme .table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 5px 6px 9px;
+  background-color: transparent;
+  background-image: var(--ink-rule);
+  background-position: center bottom;
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  backdrop-filter: none;
+  color: #4a3118;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: calc(12px * var(--ui-font-scale, 1.12));
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: none;
+}
+body.grimoire-theme .table td {
+  padding: 5px 6px 7px;
+  border-bottom: none;
+  background-image: var(--ink-rule);
+  background-position: center bottom;
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  color: #160a03;
+  vertical-align: middle;
+}
+body.grimoire-theme .table tbody tr:nth-child(even) td {
+  background: rgba(122, 82, 36, 0.045);
+}
+body.grimoire-theme .table tr.pick:hover td {
+  background: rgba(138, 92, 28, 0.12);
+}
+body.grimoire-theme .table tr.on td {
+  background: rgba(138, 92, 28, 0.20);
+}
+
+/* ── Market Two-Page Layout ── */
+.market-left-grid {
+  display: grid;
+  grid-template-columns: minmax(105px, 28%) minmax(0, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+body.grimoire-theme .cats {
+  padding: 0 10px 0 0;
+  background-color: transparent;
+  background-image: var(--ink-vrule);
+  background-position: right center;
+  background-size: 5px 100%;
+  background-repeat: no-repeat;
+  border-right: none;
+  overflow-y: auto;
+}
+body.grimoire-theme .cats button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 6px;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #4a3118;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+body.grimoire-theme .cats button:hover {
+  background: rgba(114, 76, 36, 0.10);
+  color: #140903;
+}
+body.grimoire-theme .cats button.on {
+  background: rgba(138, 92, 28, 0.18);
+  border-left-color: #631c16;
+  color: #140903;
+}
+.market-rows-wrap {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+.market-rows-wrap .icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(24, 12, 4, 0.45));
+}
+.market-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.market-toolbar .dropdown { width: 155px; }
+.market-toolbar .search { width: 130px; flex: 1; min-width: 90px; }
+
+.market-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(64, 38, 16, 0.32);
+  background: rgba(246, 238, 218, 0.50);
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+.market-detail-head img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 10, 4, 0.45));
+}
+body.grimoire-theme .chart {
+  flex: 1;
+  min-height: 180px;
+  margin-top: 8px;
+  padding: 12px 10px 8px;
+  border-radius: 3px;
+  background: rgba(246, 238, 218, 0.44);
+  border: 1px solid rgba(64, 38, 16, 0.30);
+}
+body.grimoire-theme .chart .tip,
+body.grimoire-theme .chart-tip {
+  background: #f0e3c4;
+  color: #140903;
+  border: 1px solid rgba(64, 38, 16, 0.52);
+  border-radius: 3px;
+  box-shadow: 0 6px 16px rgba(24, 12, 4, 0.34);
+  backdrop-filter: none;
+  font-size: calc(12.5px * var(--ui-font-scale, 1.12));
+}
+body.grimoire-theme .chart .tip .muted {
+  color: #4f3318;
+}
+
+/* ── Campaign Guide Strict Monochrome Scholar's Ink ── */
+.book-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.book-kpi-cell {
+  padding: 7px 10px;
+  border: 1px solid rgba(64, 38, 16, 0.32);
+  background: rgba(246, 238, 218, 0.46);
+  border-radius: 2px;
+}
+.book-kpi-cell .label {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f351b;
+}
+.book-kpi-cell .value {
+  font-size: 19px;
+  color: #160a03 !important;
+  margin-top: 2px;
+}
+.book-kpi-cell .hint {
+  font-size: 11px;
+  color: #5c4228;
+  margin-top: 1px;
+}
+
+.book-act-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 11px;
+  margin-bottom: 10px;
+  border-bottom: none;
+  background-image: var(--ink-rule);
+  background-position: center bottom;
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+}
+.book-act-tab {
+  padding: 3px 9px;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: 11.5px;
+  border: 1px solid rgba(64, 38, 16, 0.34);
+  border-radius: 2px;
+  background: rgba(246, 238, 218, 0.42);
+  color: #3d2612;
+  cursor: pointer;
+}
+.book-act-tab:hover { background: rgba(255, 248, 232, 0.78); color: #140903; }
+.book-act-tab.done { color: #6e553b; border-style: dashed; }
+.book-act-tab.on {
+  background: #631c16;
+  color: #faecc8;
+  border-color: #631c16;
+  border-style: solid;
+}
+
+.book-ov-box {
+  border: 1px solid rgba(64, 38, 16, 0.30);
+  background: rgba(246, 238, 218, 0.42);
+  border-radius: 2px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.book-ov-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.book-ov-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #1c0f06;
+  cursor: pointer;
+}
+
+/* Campaign Checklist Rows: Done = faded sepia + hand-drawn quill strikethrough; Pending = bold dark ink */
+body.grimoire-theme .step.step-v2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 7px 9px;
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+  border-left: none;
+  background-color: transparent;
+  background-image: var(--ink-rule);
+  background-position: center bottom;
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+body.grimoire-theme .step.step-v2:hover {
+  background-color: rgba(110, 72, 32, 0.08);
+}
+body.grimoire-theme .step.step-v2.done {
+  background-color: transparent;
+  opacity: 0.56;
+}
+body.grimoire-theme .step.step-v2.done h3 {
+  display: inline-block;
+  text-decoration: none;
+  background-image: var(--ink-strike);
+  background-position: center 54%;
+  background-size: 100% 10px;
+  background-repeat: no-repeat;
+  color: #5c432a;
+}
+body.grimoire-theme .step.step-v2.skipped {
+  background-color: transparent;
+  opacity: 0.45;
+}
+body.grimoire-theme .step.step-v2 h3 {
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #140903;
+  letter-spacing: 0.01em;
+}
+body.grimoire-theme .step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+body.grimoire-theme .meta-pill,
+body.grimoire-theme .act-tag-pill {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #543a20 !important;
+  font-size: 11px;
+}
+body.grimoire-theme .step-action {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #4f351b;
+}
+body.grimoire-theme .reward-pill {
+  padding: 0 6px !important;
+  border-radius: 2px !important;
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  color: #2b1708 !important;
+  border: 1px solid rgba(64, 38, 16, 0.44) !important;
+  background: rgba(122, 82, 36, 0.10) !important;
+}
+body.grimoire-theme .step.step-v2:not(.done) .reward-pill.k-passive,
+body.grimoire-theme .step.step-v2:not(.done) .reward-pill.k-spirit,
+body.grimoire-theme .step.step-v2:not(.done) .reward-pill.k-trial {
+  color: #6e1e18 !important;
+  border-color: rgba(110, 30, 24, 0.48) !important;
+  background: rgba(110, 30, 24, 0.08) !important;
+}
+body.grimoire-theme .skip-btn {
+  height: auto;
+  min-height: 22px;
+  padding: 2px 7px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: calc(11px * var(--ui-font-scale, 1.12));
+  opacity: 0.65;
+}
+body.grimoire-theme .step.step-v2:hover .skip-btn { opacity: 1; }
+
+/* ── Scanner, Maps & Settings Two-Page Details ── */
+body.grimoire-theme .rumours-table-wrap,
+body.grimoire-theme .opacity-control {
+  background: rgba(246, 238, 218, 0.48);
+  border-color: rgba(64, 38, 16, 0.30);
+}
+body.grimoire-theme .tier-s   { background: rgba(110, 30, 24, 0.14); color: #6e1e18; border-color: rgba(110, 30, 24, 0.48); }
+body.grimoire-theme .tier-a   { background: rgba(24, 87, 48, 0.13);  color: #185730; border-color: rgba(24, 87, 48, 0.44); }
+body.grimoire-theme .tier-b   { background: rgba(64, 38, 16, 0.12);  color: #2b180a; border-color: rgba(64, 38, 16, 0.38); }
+body.grimoire-theme .tier-c   { background: rgba(86, 62, 36, 0.10);  color: #4a331c; border-color: rgba(86, 62, 36, 0.34); }
+body.grimoire-theme .tier-low { background: rgba(122, 28, 21, 0.10); color: #7a1c15; border-color: rgba(122, 28, 21, 0.36); }
+
+body.grimoire-theme .toast {
+  background: #241408;
+  border-color: rgba(217, 174, 98, 0.48);
+  color: #f6e7c6;
+}
+body.grimoire-theme .kbd,
+body.grimoire-theme .hk-chip kbd {
+  background: rgba(246, 238, 218, 0.72);
+  border: 1px solid rgba(64, 38, 16, 0.38);
+  color: #1c0f06;
+  font-family: "TemplarsOath", Georgia, serif;
+}
+
+/* ── 100% Transparent Ink-on-Parchment Containers with Hand-Drawn Quill Dividers (ZERO straight 1px lines!) ── */
+body.grimoire-theme .card,
+body.grimoire-theme .section,
+body.grimoire-theme .book-kpi-cell,
+body.grimoire-theme .book-ov-box,
+body.grimoire-theme .market-detail-head,
+body.grimoire-theme .chart,
+body.grimoire-theme .missing-all-good,
+body.grimoire-theme .missing-panel,
+body.grimoire-theme .overlay-bar,
+body.grimoire-theme .rumours-table-wrap,
+body.grimoire-theme .opacity-control,
+body.grimoire-theme .stat,
+body.grimoire-theme .now,
+body.grimoire-theme .act-banner,
+body.grimoire-theme .scanner-card,
+body.grimoire-theme .ocr-preview,
+body.grimoire-theme .sync-banner {
+  background-color: transparent !important;
+  background-image: var(--ink-rule);
+  background-position: center bottom;
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  padding-bottom: 10px;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.grimoire-theme .card:last-child,
+body.grimoire-theme .section:last-child,
+body.grimoire-theme .chart,
+body.grimoire-theme .rumours-table-wrap,
+body.grimoire-theme .opacity-control {
+  background-image: none !important;
+}
+body.grimoire-theme .step.step-v2 {
+  background-color: transparent !important;
+}
+body.grimoire-theme .step.step-v2:hover {
+  background-color: rgba(110, 72, 32, 0.08) !important;
+}
+
+/* ── Complete Adaptive Font Scaling across EVERY text element in the book ── */
+body.grimoire-theme .book-kpi-cell .label,
+body.grimoire-theme .stat .label { font-size: calc(12px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .book-kpi-cell .value,
+body.grimoire-theme .stat .value,
+body.grimoire-theme .campaign-stats .stat .value,
+body.grimoire-theme .campaign-stats .kpi-passive .value,
+body.grimoire-theme .campaign-stats .kpi-spirit .value,
+body.grimoire-theme .campaign-stats .kpi-trial .value { font-size: calc(20px * var(--ui-font-scale, 1.12)); color: #160a03 !important; }
+body.grimoire-theme .book-kpi-cell .hint,
+body.grimoire-theme .stat .hint { font-size: calc(12.5px * var(--ui-font-scale, 1.12)); }
+
+body.grimoire-theme .section h2,
+body.grimoire-theme .scanner-card-head h2,
+body.grimoire-theme .scanner-card-head h3,
+body.grimoire-theme .act-banner h2,
+body.grimoire-theme .detail h2 { font-size: calc(15.5px * var(--ui-font-scale, 1.12)); color: #241205; line-height: 1.25; }
+body.grimoire-theme .scanner-hero-title { font-size: calc(15px * var(--ui-font-scale, 1.12)); line-height: 1.3; flex-wrap: wrap; }
+body.grimoire-theme .section { padding: 6px 2px 14px; margin-bottom: 10px; }
+body.grimoire-theme .field {
+  grid-template-columns: minmax(112px, 42%) minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 0;
+  border-top: none;
+}
+body.grimoire-theme .field > .row { flex-wrap: nowrap; min-width: 0; gap: 8px; }
+body.grimoire-theme .section > .hint { margin: -2px 0 10px 0; line-height: 1.4; }
+body.grimoire-theme .hotkey { width: 100%; max-width: 170px; }
+body.grimoire-theme .settings input[type=range] { width: 100% !important; max-width: 175px; min-width: 80px; }
+body.grimoire-theme .scanner-card-head { align-items: flex-start; gap: 10px; }
+body.grimoire-theme .scanner-controls { flex-wrap: wrap; gap: 6px; }
+body.grimoire-theme .scanner-grid-2 { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+body.grimoire-theme .filter-chip,
+body.grimoire-theme .ov-pill,
+body.grimoire-theme .book-act-tab,
+body.grimoire-theme .act-chip,
+body.grimoire-theme .hk-chip,
+body.grimoire-theme .region-badge { height: auto; line-height: 1.25; padding: 3px 9px; }
+body.grimoire-theme .book-col-scroll { overflow-x: hidden; }
+body.grimoire-theme .cats button { white-space: normal; line-height: 1.25; word-break: break-word; }
+body.grimoire-theme .now h2 { font-size: calc(20px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .now .timer { font-size: calc(30px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .detail .price { font-size: calc(24px * var(--ui-font-scale, 1.12)); }
+
+body.grimoire-theme .field .hint,
+body.grimoire-theme .section > .hint,
+body.grimoire-theme .scanner-field .field-hint,
+body.grimoire-theme .scanner-card-head p,
+body.grimoire-theme .act-summary,
+body.grimoire-theme .rumour-mods,
+body.grimoire-theme .sync-text,
+body.grimoire-theme .price-index-meta,
+body.grimoire-theme .progress,
+body.grimoire-theme .book-ov-check,
+body.grimoire-theme .inline-check,
+body.grimoire-theme .muted { font-size: calc(13px * var(--ui-font-scale, 1.12)); }
+
+body.grimoire-theme .scanner-field .field-label,
+body.grimoire-theme .price-index-meta strong,
+body.grimoire-theme .hotkey,
+body.grimoire-theme .table .num { font-size: calc(13.5px * var(--ui-font-scale, 1.12)); }
+
+body.grimoire-theme .ocr-preview-title,
+body.grimoire-theme .chart .axis,
+body.grimoire-theme .act-pill-count,
+body.grimoire-theme .skip-btn { font-size: calc(11.5px * var(--ui-font-scale, 1.12)); }
+
+body.grimoire-theme .table { font-size: calc(14px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .table th { font-size: calc(12px * var(--ui-font-scale, 1.12)); background-color: transparent; }
+body.grimoire-theme .cats button { font-size: calc(13.5px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .step.step-v2 h3 { font-size: calc(14.5px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .step-action { font-size: calc(13px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .meta-pill,
+body.grimoire-theme .act-tag-pill,
+body.grimoire-theme .act-pill-top,
+body.grimoire-theme .book-act-tab,
+body.grimoire-theme .segmented button,
+body.grimoire-theme .filter-chip,
+body.grimoire-theme .ov-pill,
+body.grimoire-theme .hk-chip,
+body.grimoire-theme .region-badge { font-size: calc(12px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .reward-pill { font-size: calc(11.5px * var(--ui-font-scale, 1.12)) !important; }
+body.grimoire-theme .btn,
+body.grimoire-theme .dropdown > button,
+body.grimoire-theme .dropdown li { font-size: calc(13.5px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .input,
+body.grimoire-theme select.input { font-size: calc(14px * var(--ui-font-scale, 1.12)); }
+body.grimoire-theme .region-badge {
+  background: transparent;
+  border: 1px solid rgba(64, 38, 16, 0.34);
+  color: #241408;
+}
+body.grimoire-theme .campaign-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+body.grimoire-theme .campaign-stats .stat {
+  padding: 6px 8px;
+}
+body.grimoire-theme .act-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+body.grimoire-theme .act-chip {
+  padding: 4px 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(64, 38, 16, 0.34);
+  background: transparent;
+  color: #382210;
+}
+body.grimoire-theme .act-chip.on {
+  background: #631c16 !important;
+  border-color: #631c16 !important;
+  color: #faecc8 !important;
+}
+body.grimoire-theme .act-chip.on * {
+  color: #faecc8 !important;
+}
+body.grimoire-theme .act-dot {
+  display: none;
+}
+body.grimoire-theme .ov-pill {
+  background: transparent;
+  border: 1px solid rgba(64, 38, 16, 0.36);
+  color: #382210;
+  border-radius: 2px;
+}
+body.grimoire-theme .ov-pill.on {
+  background: rgba(59, 36, 16, 0.14);
+  border-color: #3b2410;
+  color: #140903;
+}
+body.grimoire-theme .ov-pill.on .ov-dot {
+  background: #631c16;
+  box-shadow: none;
+}
+body.grimoire-theme .filter-chip,
+body.grimoire-theme .chip-btn {
+  height: auto;
+  line-height: 1.25;
+  padding: 3px 9px;
+  font-family: "TemplarsOath", Georgia, serif;
+  font-size: calc(12px * var(--ui-font-scale, 1.12));
+  background: transparent;
+  border: 1px solid rgba(64, 38, 16, 0.34);
+  color: #382210;
+  border-radius: 2px;
+}
+body.grimoire-theme .filter-chip:hover,
+body.grimoire-theme .chip-btn:hover {
+  background: rgba(110, 72, 32, 0.12);
+  color: #140903;
+}
+body.grimoire-theme .filter-chip.on,
+body.grimoire-theme .chip-btn.on {
+  background: #261509;
+  border-color: #261509;
+  color: #f6e7c6;
+}
+body.grimoire-theme .overlay-bar-title,
+body.grimoire-theme .opacity-val,
+body.grimoire-theme .chips span {
+  font-size: calc(12px * var(--ui-font-scale, 1.12));
+  height: auto;
+  line-height: 1.25;
+}
+

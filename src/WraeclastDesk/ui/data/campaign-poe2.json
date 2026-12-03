@@ -1,0 +1,406 @@
+{
+  "game": "poe2",
+  "totals": { "passives": 24, "spirit": 100 },
+  "acts": [
+    {
+      "id": "1",
+      "name": "Act 1",
+      "summary": "+4 Passives · +30 Spirit · +10% Cold · +20 HP · Salvage Bench",
+      "steps": [
+        {
+          "id": "p2-a1-camp",
+          "kind": "story",
+          "tag": "Story",
+          "title": "The Riverbank → Clearfell Encampment",
+          "zone": "The Riverbank",
+          "zones": ["The Riverbank", "Берег реки", "Clearfell Encampment", "Лагерь Клирфелл"],
+          "npc": "Renly / Una",
+          "reward": "Story",
+          "action": "Grab your weapon and first skill gem, defeat the Bloated Miller, enter camp, and talk to Renly and Una."
+        },
+        {
+          "id": "p2-a1-beira",
+          "kind": "bonus",
+          "tag": "Boss",
+          "title": "Beira of the Rotten Pack — Cold Resistance",
+          "zone": "Clearfell",
+          "zones": ["Clearfell", "Клирфелл"],
+          "reward": "+10% Cold Res",
+          "action": "In northern Clearfell, find and defeat optional boss Beira (skull+ icon on map) for a permanent +10% Cold Resistance!"
+        },
+        {
+          "id": "p2-a1-cemetery",
+          "kind": "story",
+          "tag": "Story",
+          "title": "The Grelwood → Red Vale → Cemetery of the Eternals",
+          "zone": "Red Vale / Cemetery",
+          "zones": ["The Grelwood", "Гремучие чащи", "The Red Vale", "Красная долина", "The Grim Tangle", "Мрачные заросли", "Cemetery of the Eternals", "Кладбище вечных"],
+          "npc": "Una",
+          "reward": "Story",
+          "action": "Talk to the Hooded One at the tree in Grelwood, get 3 runic symbols in Red Vale, return to Una. Clear both tombs in Cemetery and defeat Lachlann."
+        },
+        {
+          "id": "p2-a1-crowbell",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "The Crowbell",
+          "zone": "Hunting Grounds",
+          "zones": ["Hunting Grounds", "Охотничьи угодья"],
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["The Crowbell", "Crowbell"],
+          "action": "In Hunting Grounds, find and defeat The Crowbell boss to drop a Book of Specialisation (+2 Passive Skill Points)!"
+        },
+        {
+          "id": "p2-a1-kingmists",
+          "kind": "spirit",
+          "tag": "Boss",
+          "title": "King in the Mists — First Permanent Spirit",
+          "zone": "Freythorn",
+          "zones": ["Freythorn", "Фрейторн"],
+          "reward": "+30 Spirit",
+          "spirit": 30,
+          "action": "Enter Freythorn from Hunting Grounds, clear the Ritual altars, and defeat King in the Mists for the Gembloom Skull (+30 max Spirit)!"
+        },
+        {
+          "id": "p2-a1-lute",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Una's Lute",
+          "zone": "Ogham Farmlands",
+          "zones": ["Ogham Farmlands", "Фермы Огам"],
+          "npc": "Una",
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Una's Lute", "Lute"],
+          "action": "Find the hut with Una's Lute in Ogham Farmlands and turn it in to Una at camp for +2 Passive Skill Points."
+        },
+        {
+          "id": "p2-a1-salvage",
+          "kind": "bonus",
+          "tag": "Bench",
+          "title": "Renly's Tools — Salvage Bench",
+          "zone": "Ogham Village",
+          "zones": ["Ogham Village", "Деревня Огам"],
+          "npc": "Renly",
+          "reward": "Salvage Bench",
+          "action": "Locate the smithy in Ogham Village, grab Renly's Tools, and return to Renly in camp to unlock the Salvage Bench."
+        },
+        {
+          "id": "p2-a1-candlemass",
+          "kind": "bonus",
+          "tag": "Boss",
+          "title": "Candlemass → Count Geonor (Act 1 Boss)",
+          "zone": "Ogham Manor",
+          "zones": ["The Manor Ramparts", "Укрепления поместья", "Ogham Manor", "Поместье Огам"],
+          "npc": "Hooded One / Asala",
+          "reward": "+20 Max Life + Act 2",
+          "action": "Inside Ogham Manor, clear the chapel with Candlemass (+20 max Life!), then descend to defeat Count Geonor and travel to Act 2."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Act 2",
+      "summary": "+4 Passives · +10% Lightning · 1st Ascendancy · Relic Buff",
+      "steps": [
+        {
+          "id": "p2-a2-caravan",
+          "kind": "story",
+          "tag": "Story",
+          "title": "Vastiri Outskirts → The Ardura Caravan",
+          "zone": "Vastiri Outskirts",
+          "zones": ["Vastiri Outskirts", "Окраины Вастири", "The Ardura Caravan", "Караван Ардуры"],
+          "npc": "Zarka / Asala",
+          "reward": "Desert Map",
+          "action": "Defeat Rathbreaker, board the Ardura Caravan, and speak with Asala at the Desert Map."
+        },
+        {
+          "id": "p2-a2-balbala",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "Balbala → Trial of the Sekhemas (1st Ascendancy)",
+          "zone": "Traitor's Passage",
+          "zones": ["Traitor's Passage", "Проход изменника", "Trial of the Sekhemas", "Испытание Сехем"],
+          "npc": "Zarka",
+          "reward": "1st Ascendancy",
+          "action": "Defeat Balbala in Traitor's Passage to obtain the Djinn Barya and unlock Trial of the Sekhemas for your first 2 Ascendancy points."
+        },
+        {
+          "id": "p2-a2-kabala",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Kabala, Constrictor Queen",
+          "zone": "Keth",
+          "zones": ["Halani Gates", "Врата Халани", "Keth", "Кет"],
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Kabala", "Constrictor Queen"],
+          "action": "Find Kabala's pit in Keth and defeat her for a Book of Specialisation (+2 Passive Skill Points)."
+        },
+        {
+          "id": "p2-a2-titans",
+          "kind": "bonus",
+          "tag": "Altar",
+          "title": "Valley of the Titans — Medallion Altar",
+          "zone": "Valley of the Titans",
+          "zones": ["Valley of the Titans", "Долина титанов", "The Titan Grotto", "Грот титанов"],
+          "reward": "Permanent Flask Buff",
+          "action": "Collect 2 relics (Keth & Bone Pits) and place them at the Valley of the Titans altar for +30% Charm charges or +30% Mana flask recovery."
+        },
+        {
+          "id": "p2-a2-deshar",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "The Final Letter (Tradition's Toll)",
+          "zone": "Deshar",
+          "zones": ["Deshar", "Дешар"],
+          "npc": "Shambrin",
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["The Final Letter", "Final Letter", "Deshar"],
+          "action": "Loot The Final Letter from the fallen Faridun in Deshar and turn it in to Shambrin on the Caravan for +2 Passive Skill Points."
+        },
+        {
+          "id": "p2-a2-sisters",
+          "kind": "bonus",
+          "tag": "Shrine",
+          "title": "Sisters of Garukhan — Lightning Resistance",
+          "zone": "The Spires of Deshar",
+          "zones": ["Path of Mourning", "Тропа скорби", "The Spires of Deshar", "Шпили Дешара"],
+          "reward": "+10% Light Res",
+          "action": "Activate the Sisters of Garukhan shrine in The Spires of Deshar for permanent +10% Lightning Resistance!"
+        },
+        {
+          "id": "p2-a2-jamanra",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "Horn of the Vastiri → The Dreadnought (Jamanra)",
+          "zone": "The Dreadnought",
+          "zones": ["The Dreadnought", "Дредноут", "Dreadnought Vanguard", "Авангард Дредноута"],
+          "npc": "Asala",
+          "reward": "Act 3",
+          "action": "Sound the Horn on the Caravan bow, push through The Dreadnought, defeat Jamanra, and speak with Asala to reach Act 3."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Act 3",
+      "summary": "+4 Passives · +30 Spirit · +10% Fire · 2nd Ascendancy · Reforging",
+      "steps": [
+        {
+          "id": "p2-a3-silverfist",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Mighty Silverfist",
+          "zone": "Jungle Ruins",
+          "zones": ["Sandswept Marsh", "Песчаные топи", "Ziggurat Encampment", "Лагерь зиккурата", "Jungle Ruins", "Руины джунглей"],
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Silverfist"],
+          "action": "Find and defeat Mighty Silverfist in Jungle Ruins (dodge the pillar slams) for +2 Passive Skill Points."
+        },
+        {
+          "id": "p2-a3-venom",
+          "kind": "bonus",
+          "tag": "Quest",
+          "title": "The Venom Crypts — Servi's Draught (Permanent Choice)",
+          "zone": "The Venom Crypts",
+          "zones": ["The Venom Crypts", "Крипты яда"],
+          "npc": "Servi",
+          "reward": "Permanent Buff",
+          "action": "Retrieve the Corpse-snake Venom in Venom Crypts and turn in to Servi for a permanent choice: +25% Stun Threshold, +30% Ailment Threshold, or +25% Mana Regen."
+        },
+        {
+          "id": "p2-a3-ignagduk",
+          "kind": "spirit",
+          "tag": "Boss",
+          "title": "Ignagduk, the Bog Witch — Second Permanent Spirit",
+          "zone": "The Azak Bog",
+          "zones": ["The Azak Bog", "Болото Азак"],
+          "reward": "+30 Spirit",
+          "spirit": 30,
+          "action": "Defeat Ignagduk in The Azak Bog for a Gembloom Skull granting +30 max Spirit (60 total)!"
+        },
+        {
+          "id": "p2-a3-chaos",
+          "kind": "trial",
+          "tag": "Trial",
+          "title": "The Temple of Chaos (2nd Ascendancy)",
+          "zone": "Chimeral Wetlands → Temple of Chaos",
+          "zones": ["Chimeral Wetlands", "Топи Химеры", "The Temple of Chaos", "Храм Хаоса"],
+          "reward": "2nd Ascendancy",
+          "action": "Defeat Xyclucian in Chimeral Wetlands for the Inscribed Ultimatum and clear 4 rooms in Temple of Chaos for Ascendancy points 3 & 4."
+        },
+        {
+          "id": "p2-a3-blackjaw",
+          "kind": "bonus",
+          "tag": "Boss",
+          "title": "Blackjaw — Fire Resistance",
+          "zone": "Jiquani's Machinarium",
+          "zones": ["Jiquani's Machinarium", "Машинариум Джикуани", "Jiquani's Sanctum", "Святилище Джикуани"],
+          "reward": "+10% Fire Res",
+          "action": "Find and defeat Blackjaw in Jiquani's Machinarium for permanent +10% Fire Resistance!"
+        },
+        {
+          "id": "p2-a3-reforge",
+          "kind": "bonus",
+          "tag": "Bench",
+          "title": "The Molten Vault — Reforging Bench",
+          "zone": "The Molten Vault",
+          "zones": ["The Drowned City", "Затопленный город", "The Molten Vault", "Расплавленное хранилище"],
+          "npc": "Oswald",
+          "reward": "Reforging Bench",
+          "action": "Enter The Molten Vault from Drowned City, defeat Mektul, and return the hammer to Oswald to unlock the Reforging Bench."
+        },
+        {
+          "id": "p2-a3-aggorat",
+          "kind": "passive",
+          "tag": "Altar",
+          "title": "Sacrificial Heart in Aggorat",
+          "zone": "Utzaal → Aggorat",
+          "zones": ["The Apex of Filth", "Вершина скверны", "Utzaal", "Утзааль", "Aggorat", "Аггорат"],
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Sacrificial Heart", "Aggorat"],
+          "action": "Loot a Sacrificial Heart in Utzaal/Aggorat, place it on the Sacrificial Altar in Aggorat, and stab it with the dagger for +2 Passive Skill Points!"
+        },
+        {
+          "id": "p2-a3-doryani",
+          "kind": "story",
+          "tag": "Boss",
+          "title": "The Black Chambers — Doryani → Act 4",
+          "zone": "The Black Chambers",
+          "zones": ["The Black Chambers", "Чёрные покои"],
+          "npc": "Alva / Doryani",
+          "reward": "Act 4",
+          "action": "Defeat Doryani in The Black Chambers, talk to him, and unlock the route to Kingsmarch (Act 4)."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Act 4",
+      "summary": "+6 Passives · Ancestor Tattoos · +5% Mana · Flasks",
+      "steps": [
+        {
+          "id": "p2-a4-kingsmarch",
+          "kind": "story",
+          "tag": "Story",
+          "title": "Kingsmarch Harbour — Sea Chart",
+          "zone": "Kingsmarch",
+          "zones": ["Kingsmarch", "Кингсмарш"],
+          "npc": "Captain / Crew",
+          "reward": "Island Access",
+          "action": "Talk to the crew at the docks, open the Sea Chart, and sail to the Karui islands."
+        },
+        {
+          "id": "p2-a4-kin",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Isle of Kin — The Blind Beast",
+          "zone": "Isle of Kin",
+          "zones": ["Isle of Kin", "Остров Родичей"],
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Blind Beast", "Isle of Kin"],
+          "action": "Find and defeat the Blind Beast on Isle of Kin for a Book of Specialisation (+2 Passive Skill Points)."
+        },
+        {
+          "id": "p2-a4-prison",
+          "kind": "bonus",
+          "tag": "Shrine",
+          "title": "Abandoned Prison — Goddess of Justice",
+          "zone": "Abandoned Prison",
+          "zones": ["Abandoned Prison", "Заброшенная тюрьма", "Solitary Confinement", "Карцер"],
+          "reward": "+30% Flask Recovery",
+          "action": "Find the Goddess of Justice shrine in Abandoned Prison and choose +30% Life or +30% Mana recovery from flasks."
+        },
+        {
+          "id": "p2-a4-hinekora",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Halls of the Dead — Yama + Tattoos + +5% Mana",
+          "zone": "Eye of Hinekora → Halls of the Dead",
+          "zones": ["Eye of Hinekora", "Око Хинекоры", "Halls of the Dead", "Залы Мёртвых", "Trial of Ngakanu", "Испытание Нгакану"],
+          "npc": "Hinekora / Navali",
+          "reward": "+2 Passives + Tattoos + 5% Mana",
+          "passives": 2,
+          "quests": ["Yama", "Halls of the Dead", "Hinekora"],
+          "action": "Grab permanent +5% max Mana in Eye of Hinekora. In Halls of the Dead earn 3 Tattoos (+5% res/attributes) and defeat Yama (+2 Passives)!"
+        },
+        {
+          "id": "p2-a4-journey",
+          "kind": "passive",
+          "tag": "Boss",
+          "title": "Journey's End — Omniphobia → Act 4 Finale",
+          "zone": "Journey's End",
+          "zones": ["Journey's End", "Конец пути", "Whakapanu Island", "Shrike Island", "Heart of the Tribe"],
+          "npc": "Doryani / Crew",
+          "reward": "+2 Passives + Interludes",
+          "passives": 2,
+          "quests": ["Omniphobia", "Journey's End"],
+          "action": "Defeat Omniphobia in Journey's End (+2 Passive Skill Points), assemble the weapon pieces, and clear the Act 4 finale."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Interludes",
+      "summary": "+6 Passives · +40 Spirit (100 total!) · Atlas Endgame",
+      "steps": [
+        {
+          "id": "p2-i1-holten",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Interlude 1 — The Curse of Holten",
+          "zone": "Holten",
+          "zones": ["Holten", "Холтен", "The Curse of Holten", "Проклятие Холтена", "Wolvenhold"],
+          "npc": "Renly / Villagers",
+          "reward": "+2 Passives",
+          "passives": 2,
+          "quests": ["Holten"],
+          "action": "Complete The Curse of Holten questline, defeat the boss, and claim +2 Passive Skill Points."
+        },
+        {
+          "id": "p2-i2-barya",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Interlude 2 — The Stolen Barya",
+          "zone": "The Stolen Barya",
+          "zones": ["The Stolen Barya", "Украденная бария", "Khari Bazaar", "Khari Crossing", "Sel Khari Sanctuary"],
+          "npc": "Sel Khari / Asala",
+          "reward": "+2 Passives + Bonus",
+          "passives": 2,
+          "quests": ["Barya"],
+          "action": "Complete the Sel Khari ritual, check side bosses on the map, and claim +2 Passive Skill Points."
+        },
+        {
+          "id": "p2-i3-lythara",
+          "kind": "spirit",
+          "tag": "Boss",
+          "title": "Interlude 3 — Lythara in Kriar Village (+40 Spirit!)",
+          "zone": "Kriar Village",
+          "zones": ["Kriar Village", "Деревня Криар", "Kriar Peaks", "Doryani's Contingency", "План Дориани"],
+          "reward": "+40 Spirit (100 Total!)",
+          "spirit": 40,
+          "action": "Find and defeat Lythara in Kriar Village to claim the final +40 max Spirit (bringing base Spirit to 100)!"
+        },
+        {
+          "id": "p2-i3-endgame",
+          "kind": "passive",
+          "tag": "Quest",
+          "title": "Doryani's Contingency → Atlas Endgame",
+          "zone": "The Ziggurat Refuge",
+          "zones": ["The Ziggurat Refuge", "Убежище Зиккурата", "Glacial Tarn", "Howling Caves", "Etched Ravine"],
+          "npc": "Doryani",
+          "reward": "+2 Passives + Atlas",
+          "passives": 2,
+          "quests": ["Doryani's Contingency", "Doryani"],
+          "action": "Finish Doryani's Contingency, claim the final +2 Passive Skill Points, talk to Doryani to unlock the Atlas, and check /passives."
+        }
+      ]
+    }
+  ]
+}

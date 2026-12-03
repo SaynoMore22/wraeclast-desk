@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+backups/
+_extracted/
+.vs/
+*.user
+*.suo
+*.zip
+GGG_OAUTH_APPLICATION.md

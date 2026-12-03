@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wraeclast Desk</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/desk.css">
+  <link rel="stylesheet" href="css/grimoire.css">
+  <link rel="stylesheet" href="css/parchment-theme.css">
+  <script type="module" src="js/desk.js"></script>
+</head>
+<body class="grimoire-theme">
+  <div class="candle-scene-light" aria-hidden="true"></div>
+  <div class="desk">
+    <!-- Always-visible living brass candle in top-right corner of the oak desk -->
+    <div class="grimoire-candle-wrap desk-candle" aria-hidden="true">
+      <img class="grimoire-candle" src="img/candle.png" alt="" draggable="false">
+      <span class="grimoire-candle-flame"></span>
+    </div>
+    <div class="grimoire-candle-glow desk-candle-glow" aria-hidden="true"></div>
+
+    <div class="book-workspace" id="side">
+      <!-- Layer 1 (z-index: 5): 5 inactive bookmarks tucked BEHIND the top pages -->
+      <nav class="bookmarks-layer bookmarks-back" aria-label="Book chapters">
+        <div class="bm-group">
+          <button type="button" class="bm bm-home" data-home="1" title="Return to Atlas Main Menu">
+            <span class="bm-lbl">Atlas</span>
+            <span class="bookmark-const bm-atlas-icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bm" data-view="campaign" title="Campaign Guide">
+            <span class="bm-lbl">Campaign</span>
+            <span class="bookmark-const" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bm" data-view="market" title="Currency Market">
+            <span class="bm-lbl">Market</span>
+            <span class="bookmark-const" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="bm-group">
+          <button type="button" class="bm" data-view="scanner" title="OCR Price Scanner, Island Rumours & Ritual Chime">
+            <span class="bm-lbl">Scanner</span>
+            <span class="bookmark-const" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bm" data-view="maps" title="Map Tracker">
+            <span class="bm-lbl">Maps</span>
+            <span class="bookmark-const" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bm" data-view="settings" title="Settings">
+            <span class="bm-lbl">Settings</span>
+            <span class="bookmark-const" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Layer 2 (z-index: 15): The physical open parchment book spread -->
+      <section class="main book-sheet">
+        <canvas class="desk-turn-canvas" id="desk-turn-canvas" aria-hidden="true"></canvas>
+        <h1 id="title" hidden></h1>
+        <div id="view" class="view"></div>
+      </section>
+
+      <!-- Layer 3 (z-index: 25): ONLY the 1 active bookmark draped OVER the front of the open page -->
+      <div class="bookmarks-layer bookmarks-front" aria-hidden="true">
+        <div class="bm-group">
+          <button type="button" class="bm bm-home" data-home="1" tabindex="-1">
+            <span class="bm-lbl">Atlas</span>
+            <span class="bookmark-const bm-atlas-icon"></span>
+          </button>
+          <button type="button" class="bm" data-view="campaign" tabindex="-1">
+            <span class="bm-lbl">Campaign</span>
+            <span class="bookmark-const"></span>
+          </button>
+          <button type="button" class="bm" data-view="market" tabindex="-1">
+            <span class="bm-lbl">Market</span>
+            <span class="bookmark-const"></span>
+          </button>
+        </div>
+        <div class="bm-group">
+          <button type="button" class="bm" data-view="scanner" tabindex="-1">
+            <span class="bm-lbl">Scanner</span>
+            <span class="bookmark-const"></span>
+          </button>
+          <button type="button" class="bm" data-view="maps" tabindex="-1">
+            <span class="bm-lbl">Maps</span>
+            <span class="bookmark-const"></span>
+          </button>
+          <button type="button" class="bm" data-view="settings" tabindex="-1">
+            <span class="bm-lbl">Settings</span>
+            <span class="bookmark-const"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discreet desk footer bar below the open book (Game switcher + Live status) -->
+    <div class="desk-footer">
+      <div id="game"></div>
+      <span class="grimoire-foot-sep"></span>
+      <div class="game-pill" id="game-status" title="Game connection status">
+        <span class="status-dot"></span>
+        <span class="status-text">Idle</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

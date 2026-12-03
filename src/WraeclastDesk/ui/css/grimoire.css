@@ -1,0 +1,544 @@
+/* ── Atlas of the Worlds — Animated Grimoire, Seamless 3D Opening & Curved Parchment Page-Turn ── */
+
+.grimoire-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 93% 9%, rgba(var(--skin-candle-core, 255, 186, 82), 0.24) 0%, rgba(var(--skin-candle-mid, 255, 138, 42), 0.09) 28%, transparent 58%),
+    var(--skin-desk, url('../img/oak-desk.webp')) center / cover no-repeat,
+    #0e0a07;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.55s ease;
+  user-select: none;
+}
+
+.grimoire-stage.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.16);
+}
+
+/* Instant reset helper so Replay Intro snaps cleanly to fully closed before opening */
+.grimoire-stage.no-transition,
+.grimoire-stage.no-transition * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Always-framed top-right brass candle with living animated flame + breathing candlelight aura */
+.grimoire-candle-wrap {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: clamp(92px, 8.2vw, 138px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.grimoire-candle {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--skin-candle-filter, none) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.72));
+  transition: filter 0.55s ease;
+}
+
+.grimoire-candle-flame {
+  position: absolute;
+  top: 14%;
+  left: 52%;
+  width: 24%;
+  height: 28%;
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: 50% 80%;
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 254, 232, 0.94) 0%, rgba(var(--skin-candle-core, 255, 214, 112), 0.68) 42%, rgba(var(--skin-candle-mid, 255, 140, 32), 0) 76%);
+  mix-blend-mode: screen;
+  filter: blur(1.4px);
+  transform: translate(-50%, 0) scale(var(--flame-sx, 1), var(--flame-sy, 1)) rotate(var(--flame-tilt, 0deg));
+  opacity: clamp(0.62, var(--candle-int, 0.92), 1);
+  will-change: transform, opacity;
+}
+
+.grimoire-candle-glow {
+  position: absolute;
+  top: -110px;
+  right: -100px;
+  width: clamp(360px, 36vw, 580px);
+  height: clamp(360px, 36vw, 580px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(circle, rgba(var(--skin-candle-core, 255, 210, 114), 0.44) 0%, rgba(var(--skin-candle-mid, 255, 148, 48), 0.17) 40%, transparent 74%);
+  mix-blend-mode: screen;
+  transform: scale(calc(0.86 + 0.18 * var(--candle-int, 0.92)));
+  opacity: clamp(0.54, var(--candle-int, 0.92), 1);
+  will-change: transform, opacity;
+}
+
+.grimoire-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 7;
+}
+
+.grimoire-mote {
+  position: absolute;
+  width: var(--sz, 3.5px);
+  height: var(--sz, 3.5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--skin-mote-core, 255, 244, 206), 0.96) 0%, rgba(var(--skin-mote-mid, 255, 198, 92), 0.72) 48%, rgba(var(--skin-candle-mid, 255, 146, 46), 0) 100%);
+  box-shadow: 0 0 calc(var(--sz, 3.5px) * 2.4) rgba(var(--skin-mote-mid, 255, 190, 82), 0.55);
+  filter: blur(var(--blur, 0px));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: moteDrift var(--dur, 14s) ease-in-out infinite;
+}
+
+@keyframes moteDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.55);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--peak, 0.78);
+  }
+  38% {
+    transform: translate3d(var(--dx1, -18px), var(--dy1, -34px), 0) scale(1.08);
+    opacity: calc(var(--peak, 0.78) * 0.65);
+  }
+  68% {
+    transform: translate3d(var(--dx2, 14px), var(--dy2, -72px), 0) scale(1.22);
+    opacity: var(--peak, 0.78);
+  }
+  88% {
+    opacity: calc(var(--peak, 0.78) * 0.45);
+  }
+  100% {
+    transform: translate3d(var(--dx3, -10px), var(--dy3, -108px), 0) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ── 3D Book Container ── */
+.grimoire-scene {
+  position: relative;
+  width: min(90vw, 1088px);
+  aspect-ratio: 1120 / 700;
+  max-height: 85vh;
+  perspective: 2600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.grimoire-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 2.15s cubic-bezier(0.22, 0.06, 0.14, 1);
+}
+
+.grimoire-stage.state-closed .grimoire-book {
+  transform: translateX(-25%) scale(0.94);
+}
+
+.grimoire-stage.state-opening .grimoire-book,
+.grimoire-stage.state-open .grimoire-book {
+  transform: translateX(0) scale(1);
+}
+
+/* ── Authentic Weathered Parchment Spread ── */
+.grimoire-spread {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 6px;
+  background: url('../img/book-spread.webp') center / 100% 100% no-repeat;
+  box-shadow:
+    0 30px 75px rgba(0, 0, 0, 0.88),
+    0 10px 26px rgba(0, 0, 0, 0.68);
+  padding: 5.5% 5.5% 5.8%;
+  overflow: hidden;
+}
+
+.grimoire-stage.state-closed .grimoire-spread {
+  clip-path: inset(0 0 0 50%);
+}
+
+/* Keep left half of spread clipped until cover finishes landing so cover-back rides cleanly down */
+.grimoire-stage.state-opening .grimoire-spread {
+  clip-path: inset(0 0 0 50%);
+}
+
+.grimoire-stage.state-open .grimoire-spread {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Dynamic shadow cast by the lifting leather cover onto the right page */
+.grimoire-cover-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  pointer-events: none;
+  z-index: 12;
+  background: linear-gradient(90deg, rgba(16, 9, 4, 0.56) 0%, rgba(16, 9, 4, 0.24) 40%, transparent 100%);
+  opacity: 0;
+}
+
+.grimoire-stage.state-closed .grimoire-cover-shadow {
+  opacity: 0.9;
+}
+
+.grimoire-stage.state-opening .grimoire-cover-shadow {
+  opacity: 0;
+  transition: opacity 1.35s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s;
+}
+
+.grimoire-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 2% 5%;
+}
+
+.grimoire-page-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  gap: 4px 10px;
+}
+
+.grimoire-page-right .constellation-item:last-child {
+  grid-column: 1 / -1;
+}
+
+/* ── 3D Leather Front Cover ── */
+.grimoire-cover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 2.2s cubic-bezier(0.22, 0.05, 0.14, 1);
+  z-index: 20;
+  cursor: pointer;
+}
+
+.grimoire-stage.state-opening .grimoire-cover,
+.grimoire-stage.state-open .grimoire-cover {
+  transform: rotateY(-180deg);
+}
+
+.grimoire-stage.state-open .grimoire-cover {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.grimoire-cover-front,
+.grimoire-cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 3px 8px 8px 3px;
+}
+
+.grimoire-cover-front {
+  background: url('../img/book-cover.webp') center / 100% 100% no-repeat, #23160f;
+  box-shadow:
+    18px 28px 54px rgba(0, 0, 0, 0.86),
+    inset -3px 0 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Exact left-page parchment & constellations riding on the inside of the opening cover -> ZERO blank left page! */
+.grimoire-cover-back {
+  transform: rotateY(180deg);
+  background: url('../img/book-spread.webp') left center / 200% 100% no-repeat, #d7c7a8;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset -14px 0 28px rgba(40, 24, 10, 0.30);
+  padding: 11% 0 11.6% 11%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grimoire-cover-back .grimoire-page-left-mirror {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 2% 5%;
+}
+
+/* ── Realistic Flexible Curved Parchment Page-Turn Canvas ── */
+.grimoire-turn-canvas {
+  position: absolute;
+  left: 5.54%;
+  top: 2.0%;
+  width: 88.92%;
+  height: 96.0%;
+  pointer-events: none;
+  z-index: 26;
+  display: none;
+}
+
+.grimoire-turn-canvas.active {
+  display: block;
+}
+
+/* ── Interactive Pantheon Constellation Engravings (exact concept detail via CSS mask) ── */
+.constellation-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  color: #26180c;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.constellation-item:hover,
+.constellation-item:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.constellation-item::before {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--star-aura) 0%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.constellation-item:hover::before,
+.constellation-item:focus-visible::before {
+  opacity: 0.94;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.constellation-item.igniting::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.68);
+  transition: opacity 0.35s ease, transform 0.42s ease;
+}
+
+/* Alpha-masked concept engraving: dark sepia ink at rest -> individual luminous starlight on hover */
+.constellation-art-wrap {
+  position: relative;
+  width: 178px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.36s ease, transform 0.32s ease;
+}
+
+.grimoire-page-right .constellation-art-wrap {
+  width: 152px;
+  height: 132px;
+}
+
+.constellation-art {
+  width: 100%;
+  height: 100%;
+  background-color: #24160a;
+  -webkit-mask-image: var(--const-mask);
+  mask-image: var(--const-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.34s ease;
+}
+
+.constellation-item:hover .constellation-art-wrap,
+.constellation-item:focus-visible .constellation-art-wrap {
+  filter: drop-shadow(0 0 7px var(--star-glow)) drop-shadow(0 0 18px var(--star-aura));
+}
+
+.constellation-item:hover .constellation-art,
+.constellation-item:focus-visible .constellation-art {
+  background-color: var(--star-core);
+}
+
+.constellation-item.igniting .constellation-art-wrap {
+  transform: scale(1.13);
+  filter: drop-shadow(0 0 14px #ffffff) drop-shadow(0 0 28px var(--star-glow)) drop-shadow(0 0 48px var(--star-core));
+}
+
+.constellation-item.igniting .constellation-art {
+  background-color: #fffef6;
+}
+
+/* Engraved TemplarsOath Typography */
+.constellation-label {
+  font-family: 'TemplarsOath', 'Cinzel', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #140903;
+  -webkit-text-stroke: 0.55px currentColor;
+  paint-order: stroke fill;
+  text-shadow: 0 0 0.6px rgba(16, 7, 2, 0.35);
+  transition: color 0.32s ease, text-shadow 0.32s ease;
+}
+
+.constellation-sub {
+  font-family: 'TemplarsOath', 'Cinzel', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(40, 24, 10, 0.90);
+  -webkit-text-stroke: 0.32px currentColor;
+  paint-order: stroke fill;
+  transition: color 0.32s ease;
+}
+
+.constellation-item:hover .constellation-label,
+.constellation-item:focus-visible .constellation-label {
+  color: var(--star-text);
+  text-shadow: 0 0 12px var(--star-aura), 0 1px 2px rgba(24, 14, 6, 0.45);
+}
+
+.constellation-item:hover .constellation-sub,
+.constellation-item:focus-visible .constellation-sub {
+  color: #180f07;
+}
+
+/* Individual constellation starlight palettes + exact concept masks */
+.constellation-item[data-view="campaign"] {
+  --const-mask: url('../img/const-campaign.png');
+  --star-core: #ffe58f;
+  --star-glow: #ffb838;
+  --star-aura: rgba(255, 192, 68, 0.54);
+  --star-text: #7a4904;
+}
+
+.constellation-item[data-view="market"] {
+  --const-mask: url('../img/const-market.png');
+  --star-core: #c4f0ff;
+  --star-glow: #4bc2ff;
+  --star-aura: rgba(88, 196, 255, 0.50);
+  --star-text: #0c4b75;
+}
+
+.constellation-item[data-view="scanner"] {
+  --const-mask: url('../img/const-scanner.png');
+  --star-core: #a8ffd6;
+  --star-glow: #28e088;
+  --star-aura: rgba(52, 224, 142, 0.50);
+  --star-text: #0a5836;
+}
+
+.constellation-item[data-view="maps"] {
+  --const-mask: url('../img/const-maps.png');
+  --star-core: #e5cbff;
+  --star-glow: #9f6bff;
+  --star-aura: rgba(164, 114, 255, 0.50);
+  --star-text: #44207a;
+}
+
+.constellation-item[data-view="settings"] {
+  --const-mask: url('../img/const-settings.png');
+  --star-core: #ffb8b0;
+  --star-glow: #f25546;
+  --star-aura: rgba(245, 90, 74, 0.50);
+  --star-text: #7d1b14;
+}
+
+/* Subtle controls bar on the desk below the book */
+.grimoire-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.82);
+  border: 1px solid rgba(217, 174, 98, 0.28);
+  backdrop-filter: blur(6px);
+  z-index: 30;
+}
+
+.grimoire-foot-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(232, 214, 182, 0.8);
+  font-family: 'TemplarsOath', 'Cinzel', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grimoire-foot-btn:hover {
+  color: #f4d699;
+  border-color: rgba(217, 174, 98, 0.35);
+}
+
+.grimoire-foot-btn.on {
+  background: rgba(217, 174, 98, 0.2);
+  border-color: rgba(217, 174, 98, 0.58);
+  color: #f4d699;
+}
+
+.grimoire-foot-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(217, 174, 98, 0.22);
+}
+
+.grimoire-stage.paused .grimoire-candle-glow,
+.grimoire-stage.paused .grimoire-candle-flame,
+.grimoire-stage.paused .grimoire-mote,
+.grimoire-stage.hidden .grimoire-candle-glow,
+.grimoire-stage.hidden .grimoire-candle-flame,
+.grimoire-stage.hidden .grimoire-mote {
+  animation-play-state: paused;
+}
